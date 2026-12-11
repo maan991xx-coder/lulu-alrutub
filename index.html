@@ -187,6 +187,39 @@
   .fridge-section-label{font-size:13px;font-weight:800;color:var(--dark-blue);text-align:center;background:rgba(255,255,255,.7);padding:6px 14px;border-radius:50px;align-self:center}
   .section-fridge .custom-box{margin-top:0}
 
+  /* ═══════════ MECCA ═══════════ */
+  .section-mecca{background:linear-gradient(180deg,#fbf8f1 0%,#f5eedd 100%)}
+  .mecca-hero{background:radial-gradient(120% 90% at 50% 0%,#1d3a6b 0%,#0d2346 55%,#0a1b38 100%);border-radius:22px;padding:22px 18px 26px;text-align:center;color:#fff;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+  .mecca-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 1l6 15 15 6-15 6-6 15-6-15L1 22l15-6z' fill='none' stroke='%23c9a84c' stroke-opacity='.2'/%3E%3Crect x='15' y='15' width='14' height='14' transform='rotate(45 22 22)' fill='none' stroke='%23c9a84c' stroke-opacity='.12'/%3E%3C/svg%3E");pointer-events:none}
+  .mecca-hero::after{content:'';position:absolute;inset:12px 12px -40px;border:1.5px solid rgba(201,168,76,.55);border-radius:50% 50% 0 0 / 70px 70px 0 0;pointer-events:none}
+  .mecca-hero > *{position:relative;z-index:1}
+  .mecca-emblem{display:block;width:78px;height:78px;margin:0 auto 6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .mecca-hero .hero-tag{background:rgba(201,168,76,.15);border:1px solid var(--gold);color:var(--gold-light);box-shadow:none}
+  .mecca-hero .hero-title{color:#fff}
+  .mecca-hero .hero-desc{color:rgba(255,255,255,.88)}
+  .mecca-tabs{display:flex;gap:6px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;justify-content:safe center;flex-wrap:nowrap}
+  .mecca-tabs::-webkit-scrollbar{display:none}
+  .mecca-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(13,35,70,.15);background:#fff;color:var(--dark-blue);border-radius:30px;padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .mecca-tab svg{width:14px;height:14px;color:var(--gold-dark)}
+  .mecca-tab.on{background:var(--dark-blue);color:#fff;border-color:var(--gold);box-shadow:0 4px 14px rgba(13,35,70,.25)}
+  .mecca-tab.on svg{color:var(--gold-light)}
+  .mecca-block{margin-top:18px}
+  .mecca-block[hidden]{display:none}
+  .mecca-sub{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900;color:var(--dark-blue);line-height:1.4}
+  .mecca-sub svg{width:20px;height:20px;color:var(--light-blue);flex-shrink:0}
+  .mecca-sub.gold svg{color:var(--gold-dark)}
+  .mecca-sub-desc{font-size:13.5px;color:#3b4560;margin-top:4px;line-height:1.7}
+  .trust-card.flat{margin:12px 0 16px}
+  .mecca-grid{grid-template-columns:repeat(2,1fr)!important}
+  .target-row{display:flex;gap:6px;margin-bottom:10px}
+  .target-row[hidden]{display:none}
+  .target-chip{flex:1;border:1.5px solid rgba(13,35,70,.15);background:#fff;border-radius:10px;padding:7px 6px;font-size:12.5px;font-weight:800;color:var(--dark-blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .target-chip svg{width:14px;height:14px;color:var(--gold-dark)}
+  .target-chip.on{border-color:var(--gold);background:#fffaf0}
+  .mecca-trust{margin-top:14px;background:#fff;border:1px solid rgba(201,168,76,.35);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .mecca-trust div{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;color:#3b4560;line-height:1.6}
+  .mecca-trust svg{width:18px;height:18px;color:var(--gold-dark);flex-shrink:0;margin-top:1px}
+
   /* ═══════════ STICKY PAY BAR ═══════════ */
   .paybar{position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--dark-blue);border-top:3px solid var(--gold);padding:10px 14px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(13,35,70,.25)}
   .paybar-inner{max-width:560px;margin:0 auto}
@@ -342,6 +375,8 @@
     <symbol id="i-mosque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M7 12a5 5 0 0 1 10 0M5.5 12h13v9h-13zM10 21v-4a2 2 0 0 1 4 0v4M2.5 21V10.5M2.5 10.5l.8-2 .8 2M2.5 21h19"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-kaaba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9.5L12 21l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5V21"/><path d="M3.5 10.5l8.5 4 8.5-4" stroke-width="2.4"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.4 2 4.9 5"/></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35z"/><path d="M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zM20.52 3.45A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.33.1 11.89c0 2.1.55 4.14 1.6 5.95L0 24l6.34-1.65a11.88 11.88 0 0 0 5.71 1.45h.01c6.58 0 11.95-5.34 11.95-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></symbol>
@@ -501,6 +536,71 @@
   </div>
 </section>
 
+<!-- ═══════════ MECCA SECTION ═══════════ -->
+<section class="section section-mecca" id="mecca" data-project="mecca">
+  <div class="wrap">
+    <div class="mecca-hero">
+      <svg class="mecca-emblem" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10L54 20 32 30 10 20z" fill="#2b2b2b"/><path d="M10 20l22 10v28L10 48z" fill="#111"/><path d="M32 30l22-10v28L32 58z" fill="#1c1c1c"/><path d="M10 25.5l22 10v4.5l-22-10z" fill="#c9a84c"/><path d="M32 35.5l22-10V30l-22 10z" fill="#e0c06a"/><path d="M41 42.2l6-2.7v8.8l-6 2.7z" fill="#c9a84c"/><path d="M20 6l1 2.6 2.6 1-2.6 1L20 13l-1-2.4-2.6-1 2.6-1z M47 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f0d080"/></svg>
+      <span class="hero-tag"><svg class="ico"><use href="#i-kaaba"/></svg> أجرٌ مضاعف في البلد الحرام</span>
+      <h2 class="hero-title">مشاريع مكة المكرمة</h2>
+      <p class="hero-desc">سُقيا المعتمرين وقاصدي بيت الله الحرام، وتوزيع المصاحف في مساجد مكة المكرمة والمشاعر المقدسة</p>
+      <div class="hadith">«خيرُ الصَّدقة سُقيا الماء.. ونور القرآن في أطهر البقاع»</div>
+    </div>
+
+    <div class="mecca-tabs" id="mecca-tabs" role="tablist" aria-label="تصفية مشاريع مكة">
+      <button type="button" class="mecca-tab on" role="tab" aria-selected="true" data-tab="all" onclick="setMeccaTab('all')"><svg><use href="#i-kaaba"/></svg>سُقيا ومصاحف مكة</button>
+      <button type="button" class="mecca-tab" role="tab" aria-selected="false" data-tab="water" onclick="setMeccaTab('water')"><svg><use href="#i-drop"/></svg>سُقيا مكة</button>
+      <button type="button" class="mecca-tab" role="tab" aria-selected="false" data-tab="quran" onclick="setMeccaTab('quran')"><svg><use href="#i-book"/></svg>مصاحف مكة</button>
+    </div>
+
+    <div class="mecca-block" id="mecca-water-block">
+      <h3 class="mecca-sub"><svg><use href="#i-drop"/></svg>مشروع سُقيا المعتمرين وزوار مكة المكرمة</h3>
+      <p class="mecca-sub-desc">توزيع كراتين مياه مبرّدة في طرق المعتمرين، وساحات الحرم، ومساجد مكة المكرمة</p>
+      <div class="trust-card flat">
+        <div class="trust-progress" id="mecca_water-progress" hidden>
+          <div class="trust-head"><span>تم توفير <strong id="mecca_water-raised">0</strong> كرتون من هدف <span id="mecca_water-target">25,000</span> كرتون</span><span class="trust-pct" id="mecca_water-pct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="mecca_water-bar"><div class="bar-fill" id="mecca_water-fill"></div></div>
+        </div>
+        <div class="trust-goal" id="mecca_water-goal"></div>
+      </div>
+      <div class="cards-grid mecca-grid" id="mecca_water-cards" role="radiogroup" aria-label="باقات سقيا مكة"></div>
+    </div>
+
+    <div class="mecca-block" id="mecca-quran-block">
+      <h3 class="mecca-sub gold"><svg><use href="#i-book"/></svg>مشروع توزيع المصاحف بمساجد مكة المكرمة</h3>
+      <p class="mecca-sub-desc">مصاحف <strong>مجمع الملك فهد لطباعة المصحف الشريف</strong> المعتمدة</p>
+      <div class="trust-card flat">
+        <div class="trust-progress" id="mecca_quran-progress" hidden>
+          <div class="trust-head"><span>تم توفير <strong id="mecca_quran-raised">0</strong> مصحف من هدف <span id="mecca_quran-target">6,000</span> مصحف</span><span class="trust-pct" id="mecca_quran-pct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="mecca_quran-bar"><div class="bar-fill" id="mecca_quran-fill"></div></div>
+        </div>
+        <div class="trust-goal" id="mecca_quran-goal"></div>
+      </div>
+      <div class="cards-grid gold-style mecca-grid" id="mecca_quran-cards" role="radiogroup" aria-label="باقات مصاحف مكة"></div>
+    </div>
+
+    <div class="custom-box" id="mecca-custom-card">
+      <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+      <label class="custom-title" for="mecca-custom-amount"><svg><use href="#i-edit"/></svg>تبرع بمبلغ مخصص لمشاريع مكة</label>
+      <div class="target-row" id="mecca-target" role="radiogroup" aria-label="وجهة المبلغ المخصص">
+        <button type="button" class="target-chip on" data-proj="mecca_water" onclick="setMeccaCustomProj('mecca_water')"><svg><use href="#i-drop"/></svg>لسُقيا مكة</button>
+        <button type="button" class="target-chip" data-proj="mecca_quran" onclick="setMeccaCustomProj('mecca_quran')"><svg><use href="#i-book"/></svg>لمصاحف مكة</button>
+      </div>
+      <div class="custom-input-row">
+        <input type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="أدخل المبلغ بالريال العُماني" id="mecca-custom-amount" oninput="onCustomInput('mecca')">
+        <span class="custom-currency">ر.ع</span>
+      </div>
+      <div class="custom-result" id="mecca-custom-result" aria-live="polite"></div>
+      <div class="custom-hint" id="mecca-custom-hint"></div>
+    </div>
+
+    <div class="mecca-trust">
+      <div><svg><use href="#i-camera"/></svg>توثيق فوري بالصور والفيديو لعمليات التوزيع الميداني للمتبرعين عبر واتساب</div>
+      <div><svg><use href="#i-team"/></svg>يتم التوزيع عبر فرق ميدانية مصرّحة في مكة المكرمة</div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer class="footer">
   <div class="footer-contact">
@@ -527,7 +627,7 @@
       <span class="pay-logo" title="Mastercard"><svg viewBox="0 0 38 24"><circle cx="14" cy="12" r="9" fill="#eb001b"/><circle cx="24" cy="12" r="9" fill="#f79e1b"/><path d="M19 4.5a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#ff5f00"/></svg></span>
       <span class="pay-logo apple" title="Apple Pay"><svg viewBox="0 0 24 24"><use href="#i-apple"/></svg>Pay</span>
     </div>
-    <div class="pay-note"><svg><use href="#i-lock"/></svg>بوابة دفع آمنة ومعتمدة 100%</div>
+    <div class="pay-note"><svg><use href="#i-lock"/></svg>بوابة دفع آمنة 100% • تصريح معتمد</div>
   </div>
 </div>
 
@@ -652,6 +752,7 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyYIXQAd8ZyaL
 // ════════════════════════════════════════════════════════════════
 const PROJECTS = {
   water: {
+    kind: 'water', section: 'water', logName: 'سُقيا الماء', customBadge: 'سهم مخصص (سقيا)',
     project : 'سُقيا الماء',
     title   : 'تأكيد التبرع — سُقيا الماء',
     icon    : 'i-drop',
@@ -668,6 +769,7 @@ const PROJECTS = {
     ]
   },
   quran: {
+    kind: 'quran', section: 'quran', logName: 'نور عُمان', customBadge: 'سهم مخصص (مصاحف)',
     project : 'نور عُمان لتوزيع المصاحف',
     title   : 'تأكيد التبرع — نور عُمان',
     icon    : 'i-book',
@@ -685,6 +787,7 @@ const PROJECTS = {
     ]
   },
   fridge: {
+    kind: 'fridge', section: 'fridge', logName: 'وقف الثلاجات', customBadge: 'مساهمة جزئية',
     project : 'وقف الثلاجات',
     title   : 'تأكيد التبرع — وقف الثلاجات',
     icon    : 'i-fridge',
@@ -698,14 +801,52 @@ const PROJECTS = {
       { name:'ثلاجة الإحسان',   short:'الإحسان',   amount:260, qty:'ثلاجة متوسطة', cardQty:'ثلاجة متوسطة' },
       { name:'ثلاجة البر',      short:'البر',      amount:300, qty:'ثلاجة فاخرة',  cardQty:'ثلاجة فاخرة' }
     ]
+  },
+  mecca_water: {
+    kind: 'water', section: 'mecca', logName: 'سقيا مكة المكرمة', customBadge: 'سهم مخصص (سقيا مكة)',
+    project : 'سُقيا المعتمرين وزوار مكة المكرمة',
+    title   : 'تأكيد التبرع — سُقيا مكة المكرمة',
+    icon    : 'i-drop',
+    unitPrice: 0.700,
+    unitHint : 'كل 0.700 ر.ع = كرتون ماء',
+    nameLabel: 'الاسم (للتوثيق أو الإهداء)',
+    nameHint : 'يُذكر في رسالة التوثيق أو الإهداء — يمكنك اختيار «فاعل خير»',
+    defaultIdx: 1,
+    packages: [
+      { name:'سهم السُّقيا الأساسي', amount:5 },
+      { name:'سهم الريان المكي',     amount:10, tag:'الأكثر تبرعاً' }
+    ]
+  },
+  mecca_quran: {
+    kind: 'quran', section: 'mecca', logName: 'مصاحف مكة المكرمة', customBadge: 'سهم مخصص (مصاحف مكة)',
+    project : 'توزيع المصاحف بمساجد مكة المكرمة',
+    title   : 'تأكيد التبرع — مصاحف مكة المكرمة',
+    icon    : 'i-book',
+    unitPrice: 3.000,
+    unitHint : 'كل 3 ر.ع = مصحف شريف في مكة',
+    nameLabel: 'الاسم المطلوب على المصحف / الإهداء',
+    nameHint : 'يُذكر في الإهداء والتوثيق — أو اختر «فاعل خير»',
+    defaultIdx: 0,
+    packages: [
+      { name:'سهم المصحف المكي',   amount:15, units:5 },
+      { name:'سهم الصدقة الجارية', amount:30, units:10 }
+    ]
   }
 };
 
+// كل قسم في الصفحة وما يحتويه من مشاريع
+const SECTION_PROJECTS = { water:['water'], fridge:['fridge'], quran:['quran'], mecca:['mecca_water','mecca_quran'] };
+const SECTIONS = ['water','fridge','quran','mecca'];
+const SECTION_HINTS = { mecca: 'كل 0.700 ر.ع = كرتون ماء | كل 3 ر.ع = مصحف شريف في مكة' };
+
 // أهداف شريط الإنجاز — تُقرأ القيم الفعلية من Google Sheets
 // (waterRaised / waterTarget / quranRaised / quranTarget). إن لم تتوفر يُعرض الهدف فقط.
+// raised: قيمة افتراضية تُعرض إلى أن تتوفر أرقام من الجدول
 const PROGRESS = {
   water: { target: 20000, unit: 'كرتون ماء' },
-  quran: { target: 5000,  unit: 'مصحف' }
+  quran: { target: 5000,  unit: 'مصحف' },
+  mecca_water: { target: 25000, raised: 18400, unit: 'كرتون ماء' },
+  mecca_quran: { target: 6000,  raised: 4210,  unit: 'مصحف' }
 };
 
 const MAX_AMOUNT = 10000;
@@ -718,8 +859,8 @@ const fmtAmount = a => Number.isInteger(+a) ? String(+a) : (+a).toFixed(3);
 const fmtInt = n => Number(n).toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function unitsFor(section, amount) {
-  return Math.floor(amount / PROJECTS[section].unitPrice + 1e-6);
+function unitsFor(proj, amount) {
+  return Math.floor(amount / PROJECTS[proj].unitPrice + 1e-6);
 }
 
 // صيغ العدد بالعربية
@@ -738,49 +879,60 @@ function quranQty(n) {
 }
 
 // يعيد {long, short} لوصف الكمية
-function describeQty(section, amount, pkg) {
-  if (section === 'fridge') {
+function describeQty(proj, amount, pkg) {
+  const kind = PROJECTS[proj].kind;
+  if (kind === 'fridge') {
     if (pkg) return { long: pkg.qty, short: pkg.cardQty };
     const pct = (amount / PROJECTS.fridge.unitPrice * 100);
     const p = pct >= 100 ? '100' : pct.toFixed(1);
     return { long: 'مساهمة ' + p + '% من ثلاجة', short: p + '% من ثلاجة' };
   }
-  const n = (pkg && pkg.units) ? pkg.units : unitsFor(section, amount);
+  const n = (pkg && pkg.units) ? pkg.units : unitsFor(proj, amount);
   if (n === 0) {
-    const t = section === 'water' ? 'مساهمة في كرتون ماء' : 'مساهمة في مصحف';
+    const t = kind === 'water' ? 'مساهمة في كرتون ماء' : 'مساهمة في مصحف';
     return { long: t, short: 'مساهمة جزئية' };
   }
-  if (section === 'water') return { long: waterQty(n, true), short: waterQty(n, false) };
+  if (kind === 'water') return { long: waterQty(n, true), short: waterQty(n, false) };
   return { long: quranQty(n), short: quranQty(n) };
 }
 
 // ════════════════════════════════════════════════════════════════
 // State
 // ════════════════════════════════════════════════════════════════
-const selections = { water:null, quran:null, fridge:null };
+const selections = { water:null, quran:null, fridge:null, mecca:null };
+const customProj = { water:'water', quran:'quran', fridge:'fridge', mecca:'mecca_water' };
+let meccaTab = 'all';
 let activeSection = 'water';
 let modalSection  = null;
 let univAns = null;
 let isAnon  = false;
 
-function makeSelection(section, idx) {
-  const pkg = PROJECTS[section].packages[idx];
-  const q = describeQty(section, pkg.amount, pkg);
-  return { section, idx, custom:false, badge: pkg.name, amount: pkg.amount, qty: q.long, qtyShort: q.short };
+function makeSelection(proj, idx) {
+  const pkg = PROJECTS[proj].packages[idx];
+  const q = describeQty(proj, pkg.amount, pkg);
+  return { section: PROJECTS[proj].section, proj, idx, custom:false, badge: pkg.name, amount: pkg.amount, qty: q.long, qtyShort: q.short };
+}
+
+// الاختيار الافتراضي لكل قسم (لمكة يتبع التبويب الظاهر)
+function defaultSelection(section) {
+  let proj = section;
+  if (section === 'mecca') proj = meccaTab === 'quran' ? 'mecca_quran' : 'mecca_water';
+  const d = PROJECTS[proj].defaultIdx;
+  return d === null ? null : makeSelection(proj, d);
 }
 
 // ════════════════════════════════════════════════════════════════
 // Render package cards
 // ════════════════════════════════════════════════════════════════
-function renderCards(section) {
-  const cfg = PROJECTS[section];
-  const grid = $(section + '-cards');
-  const icon = section === 'quran' ? 'i-book' : section === 'fridge' ? 'i-fridge' : 'i-drop';
+function renderCards(proj) {
+  const cfg = PROJECTS[proj];
+  const grid = $(proj + '-cards');
+  const icon = cfg.icon;
   grid.innerHTML = cfg.packages.map((p, i) => {
-    const q = describeQty(section, p.amount, p);
-    const label = section === 'water' ? q.long : q.short;
+    const q = describeQty(proj, p.amount, p);
+    const label = cfg.kind === 'water' ? q.long : q.short;
     return `<div class="price-card${p.tag ? ' featured' : ''}" role="radio" tabindex="0" aria-checked="false" data-idx="${i}"
-              onclick="selectPackage('${section}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPackage('${section}',${i})}">
+              onclick="selectPackage('${proj}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPackage('${proj}',${i})}">
         ${p.tag ? `<span class="feature-tag">★ ${p.tag}</span>` : ''}
         <div class="check-mark"><svg><use href="#i-check"/></svg></div>
         <div class="card-name">${p.short || p.name}</div>
@@ -788,21 +940,23 @@ function renderCards(section) {
         <div class="card-qty"><svg><use href="#${icon}"/></svg>${label}</div>
       </div>`;
   }).join('');
-  $(section + '-custom-hint').textContent = cfg.unitHint;
 }
 
 function paintSelection(section) {
   const s = selections[section];
-  $(section + '-cards').querySelectorAll('.price-card').forEach(c => {
-    const on = !!s && !s.custom && +c.dataset.idx === s.idx;
-    c.classList.toggle('selected', on);
-    c.setAttribute('aria-checked', on ? 'true' : 'false');
+  SECTION_PROJECTS[section].forEach(proj => {
+    $(proj + '-cards').querySelectorAll('.price-card').forEach(c => {
+      const on = !!s && !s.custom && s.proj === proj && +c.dataset.idx === s.idx;
+      c.classList.toggle('selected', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
   });
   $(section + '-custom-card').classList.toggle('selected', !!s && s.custom);
 }
 
-function selectPackage(section, idx) {
-  selections[section] = makeSelection(section, idx);
+function selectPackage(proj, idx) {
+  const section = PROJECTS[proj].section;
+  selections[section] = makeSelection(proj, idx);
   $(section + '-custom-amount').value = '';
   $(section + '-custom-result').innerHTML = '';
   activeSection = section;
@@ -818,11 +972,12 @@ function onCustomInput(section) {
   const v = parseFloat(raw);
   activeSection = section;
 
+  const proj = customProj[section];
+
   if (raw === '' || isNaN(v)) {
     out.innerHTML = '';
     // ارجع للباقة الافتراضية (أو لا شيء للثلاجات)
-    const d = PROJECTS[section].defaultIdx;
-    selections[section] = d === null ? null : makeSelection(section, d);
+    selections[section] = defaultSelection(section);
     paintSelection(section); updatePaybar();
     return;
   }
@@ -833,11 +988,38 @@ function onCustomInput(section) {
     return;
   }
   const amount = Math.round(v * 1000) / 1000;
-  const q = describeQty(section, amount);
-  const badge = section === 'water' ? 'سهم مخصص (سقيا)' : section === 'quran' ? 'سهم مخصص (مصاحف)' : 'مساهمة جزئية';
-  selections[section] = { section, idx:null, custom:true, badge, amount, qty:q.long, qtyShort:q.short };
+  const q = describeQty(proj, amount);
+  const badge = PROJECTS[proj].customBadge;
+  selections[section] = { section, proj, idx:null, custom:true, badge, amount, qty:q.long, qtyShort:q.short };
   out.innerHTML = 'ما يعادل: ' + esc(q.long);
   paintSelection(section);
+  updatePaybar();
+}
+
+// ─── مكة: التبويب ووجهة المبلغ المخصص ───
+function setMeccaCustomProj(proj) {
+  customProj.mecca = proj;
+  document.querySelectorAll('#mecca-target .target-chip').forEach(b => b.classList.toggle('on', b.dataset.proj === proj));
+  if ($('mecca-custom-amount').value.trim() !== '') onCustomInput('mecca');
+}
+
+function setMeccaTab(tab) {
+  meccaTab = tab;
+  document.querySelectorAll('#mecca-tabs .mecca-tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  $('mecca-water-block').hidden = tab === 'quran';
+  $('mecca-quran-block').hidden = tab === 'water';
+  $('mecca-target').hidden = tab !== 'all';
+  if (tab !== 'all') setMeccaCustomProj(tab === 'water' ? 'mecca_water' : 'mecca_quran');
+  // إن كانت الباقة المختارة مخفية، اختر الافتراضي للتبويب الظاهر
+  const s = selections.mecca;
+  const visible = tab === 'all' ? null : (tab === 'water' ? 'mecca_water' : 'mecca_quran');
+  if (!s || (visible && !s.custom && s.proj !== visible)) selections.mecca = defaultSelection('mecca');
+  activeSection = 'mecca';
+  paintSelection('mecca');
   updatePaybar();
 }
 
@@ -850,20 +1032,22 @@ function updatePaybar() {
   if (s) {
     t.innerHTML = 'تصدّق الآن <span class="dot">•</span> ' + fmtAmount(s.amount) + ' ر.ع (' + esc(s.qtyShort) + ')';
   } else {
-    t.textContent = activeSection === 'fridge' ? 'اختر باقة الثلاجة أو أدخل مبلغاً' : 'اختر باقة أو أدخل مبلغاً';
+    t.textContent = activeSection === 'fridge' ? 'اختر باقة الثلاجة أو أدخل مبلغاً'
+                  : activeSection === 'mecca' ? 'تصدّق الآن • لمشاريع مكة المكرمة'
+                  : 'اختر باقة أو أدخل مبلغاً';
   }
 }
 
 function onPaybarClick() {
   if (selections[activeSection]) return openModal(activeSection);
-  const target = $(activeSection + '-cards');
+  const target = activeSection === 'mecca' ? $('mecca-tabs') : $(activeSection + '-cards');
   target.scrollIntoView({ behavior:'smooth', block:'center' });
 }
 
 // القسم الظاهر حالياً يحدد ما يعرضه الشريط
 function detectActiveSection() {
   const probe = window.innerHeight * 0.45;
-  for (const id of ['water','fridge','quran']) {
+  for (const id of SECTIONS) {
     const r = $(id).getBoundingClientRect();
     if (r.top <= probe && r.bottom > probe) {
       if (activeSection !== id) { activeSection = id; updatePaybar(); }
@@ -884,12 +1068,13 @@ window.addEventListener('scroll', () => {
 function updateTrustProgress(section, raised, target) {
   const cfg = PROGRESS[section];
   target = target || cfg.target;
+  if ((raised == null || isNaN(raised)) && cfg.raised != null) raised = cfg.raised;
   $(section + '-goal').innerHTML = 'هدف المرحلة: <strong>' + fmtInt(target) + ' ' + cfg.unit + '</strong>';
   if (raised == null || isNaN(raised)) { $(section + '-progress').hidden = true; $(section + '-goal').hidden = false; return; }
   const pct = Math.max(0, Math.min(100, raised / target * 100));
   $(section + '-raised').textContent = fmtInt(Math.round(raised));
   $(section + '-target').textContent = fmtInt(target);
-  $(section + '-pct').textContent = Math.round(pct) + '%';
+  $(section + '-pct').textContent = Math.floor(pct) + '%';
   $(section + '-bar').setAttribute('aria-valuenow', Math.round(pct));
   $(section + '-progress').hidden = false;
   $(section + '-goal').hidden = true;
@@ -903,7 +1088,7 @@ function openModal(section) {
   const s = selections[section];
   if (!s) return;
   modalSection = section;
-  const cfg = PROJECTS[section];
+  const cfg = PROJECTS[s.proj];
   $('modal-icon').innerHTML  = '<svg><use href="#' + cfg.icon + '"/></svg>';
   $('modal-title').textContent = cfg.title;
   $('s-project').textContent   = cfg.project;
@@ -934,7 +1119,7 @@ function renderModalSummary() {
   $('s-qty').textContent     = s.qty;
   $('s-amount').innerHTML    = fmtAmount(s.amount) + '<small>ر.ع</small>';
   // قائمة الباقات داخل النافذة
-  const cfg = PROJECTS[modalSection];
+  const cfg = PROJECTS[s.proj];
   let html = cfg.packages.map((p, i) =>
     `<button type="button" class="m-pkg${!s.custom && s.idx === i ? ' on' : ''}" onclick="changeModalPkg(${i})"><b>${fmtAmount(p.amount)} ر.ع</b>${p.short || p.name}</button>`
   ).join('');
@@ -950,7 +1135,7 @@ function toggleModalPkgs() {
 }
 
 function changeModalPkg(idx) {
-  selectPackage(modalSection, idx);   // يحدّث الصفحة والشريط أيضاً
+  selectPackage(selections[modalSection].proj, idx);   // يحدّث الصفحة والشريط أيضاً
   renderModalSummary();
 }
 
@@ -1071,11 +1256,15 @@ async function fetchProgress() {
     updateFridgeVisual(num(data.fridgeRaised) || 0, num(data.fridgeTarget) || 230);
     updateTrustProgress('water', num(data.waterRaised), num(data.waterTarget));
     updateTrustProgress('quran', num(data.quranRaised), num(data.quranTarget));
+    updateTrustProgress('mecca_water', num(data.meccaWaterRaised), num(data.meccaWaterTarget));
+    updateTrustProgress('mecca_quran', num(data.meccaQuranRaised), num(data.meccaQuranTarget));
   } catch(e) {
     console.warn('Could not fetch progress:', e);
     updateFridgeVisual(0, 230);
     updateTrustProgress('water', null);
     updateTrustProgress('quran', null);
+    updateTrustProgress('mecca_water', null);
+    updateTrustProgress('mecca_quran', null);
   }
 }
 // اسم قديم يستخدمه مُحمِّل المجسم
@@ -1084,14 +1273,13 @@ const fetchFridgeProgress = fetchProgress;
 // ════════════════════════════════════════════════════════════════
 // Init
 // ════════════════════════════════════════════════════════════════
-['water','quran','fridge'].forEach(sec => {
-  renderCards(sec);
-  const d = PROJECTS[sec].defaultIdx;
-  if (d !== null) selections[sec] = makeSelection(sec, d);
+Object.keys(PROJECTS).forEach(renderCards);
+SECTIONS.forEach(sec => {
+  $(sec + '-custom-hint').textContent = SECTION_HINTS[sec] || PROJECTS[sec].unitHint;
+  selections[sec] = defaultSelection(sec);
   paintSelection(sec);
 });
-updateTrustProgress('water', null);
-updateTrustProgress('quran', null);
+['water','quran','mecca_water','mecca_quran'].forEach(k => updateTrustProgress(k, null));
 updatePaybar();
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -1155,13 +1343,12 @@ async function confirmPayment() {
   const secureHash  = signed.secureHash;
 
   // ───── Save donor info for after-payment logging ─────
-  const projectMap = { water:'سُقيا الماء', quran:'نور عُمان', fridge:'وقف الثلاجات' };
   const donorInfo = {
     name, phone,
     anonymous: isAnon ? 'نعم' : 'لا',
     isUniversityStudent: univAns === 'yes' ? 'نعم' : 'لا',
     consent: needConsent ? 'نعم' : 'غير مطلوب (فاعل خير بدون هاتف)',
-    project: projectMap[selection.section] || selection.section,
+    project: PROJECTS[selection.proj].logName,
     package: selection.badge,
     badge  : selection.badge,
     amount : selection.amount,
