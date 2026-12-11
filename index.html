@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>اللؤلؤ الرطب للأعمال - مشاريع خيرية</title>
+<meta name="description" content="مشاريع خيرية من اللؤلؤ الرطب للأعمال: سُقيا الماء، وقف الثلاجات، ونور عُمان لتوزيع المصاحف في مساجد سلطنة عُمان.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -30,96 +31,299 @@
     --gold: #c9a84c;
     --gold-light: #f0d080;
     --gold-dark: #9a7a2e;
+    --cream: #fbf6ea;
     --white: #ffffff;
     --off-white: #f4f7fb;
     --text-dark: #0d2346;
-    --card-bg: rgba(255,255,255,0.92);
+    --muted: #5b6680;
+    --line: rgba(13,35,70,.12);
+    --card-bg: rgba(255,255,255,0.96);
+    --paybar-h: 128px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Tajawal',sans-serif;background:var(--off-white);color:var(--text-dark);overflow-x:hidden}
+  button{font-family:inherit}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  .ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex-shrink:0}
 
-  .navbar{background:var(--dark-blue);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.4)}
-  .navbar-logo{display:flex;align-items:center;gap:12px}
-  .logo-circle{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  /* ═══════════ HEADER (مضغوط) ═══════════ */
+  .navbar{background:var(--dark-blue);padding:8px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1000;box-shadow:0 2px 14px rgba(0,0,0,.3);min-height:56px}
+  .navbar-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-circle{width:40px;height:40px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
   .logo-circle img{width:100%;height:100%;object-fit:cover;display:block}
-  .logo-text{color:#fff;font-size:15px;font-weight:700;line-height:1.3}
-  .logo-sub{color:var(--gold-light);font-size:11px;font-weight:400}
-  .navbar-contact{display:flex;align-items:center;gap:8px;color:var(--gold-light);font-size:14px;font-weight:600}
-  .navbar-contact svg{width:18px;height:18px;fill:var(--gold)}
+  .logo-text{color:var(--gold-light);font-size:14px;font-weight:800;line-height:1.2}
+  .logo-sub{color:rgba(255,255,255,.7);font-size:10.5px;font-weight:400;letter-spacing:.2px}
+  .navbar-actions{display:flex;align-items:center;gap:8px}
+  .nav-icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,168,76,.45);background:rgba(255,255,255,.06);color:var(--gold-light);display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:background .2s}
+  .nav-icon-btn:hover{background:rgba(201,168,76,.18)}
+  .nav-icon-btn svg{width:17px;height:17px}
 
-  .hero{background:linear-gradient(180deg,#0d2346 0%,#1a3a6e 50%,#2d5fa0 100%);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px 30px;position:relative;overflow:hidden;text-align:center}
-  .hero-ornament{color:var(--gold);font-size:28px;letter-spacing:8px;opacity:.6;margin-bottom:8px}
-  .hero h1{color:#fff;font-size:clamp(22px,5vw,36px);font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-  .hero h1 span{color:var(--gold-light)}
-  .hero p{color:rgba(255,255,255,.75);font-size:14px;margin-top:8px}
-  .gold-divider{display:flex;align-items:center;gap:12px;margin:16px auto 0;width:fit-content}
-  .gold-divider::before,.gold-divider::after{content:'';width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-  .gold-divider::after{background:linear-gradient(90deg,var(--gold),transparent)}
-  .gold-divider span{color:var(--gold);font-size:18px}
-
-  .section{position:relative;padding:40px 20px 50px}
-  .section-water{background:linear-gradient(170deg,#e8f4fc 0%,#d0e9f7 40%,#c8e0f0 100%)}
-  .section-quran{background:linear-gradient(170deg,#f5f0e8 0%,#ede5d0 40%,#e5d8bc 100%)}
+  /* ═══════════ SECTIONS ═══════════ */
+  .section{position:relative;padding:18px 16px 36px}
+  .section-water{background:linear-gradient(180deg,#eef5fc 0%,#e4eef9 100%)}
+  .section-quran{background:linear-gradient(180deg,#fbf7ee 0%,#f3ead6 100%)}
   .section-fridge{background:linear-gradient(170deg,#dceefc 0%,#b8dcf3 40%,#8fc5ea 100%);position:relative;overflow:hidden}
   .section-fridge::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='20' cy='20' r='2' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='60' cy='40' r='3' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='40' cy='60' r='2' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E");pointer-events:none}
+  .wrap{max-width:560px;margin:0 auto;position:relative;z-index:1}
+  @media(min-width:760px){.wrap{max-width:720px}}
 
-  /* Fridge layout */
+  /* ═══════════ PROJECT HERO (بطاقة موحدة) ═══════════ */
+  .project-hero{border-radius:22px;padding:26px 20px 64px;text-align:center;position:relative;overflow:hidden}
+  .project-hero.navy{background:linear-gradient(165deg,#0d2346 0%,#163463 60%,#1d4479 100%);color:#fff}
+  .project-hero.navy::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 2l7.6 18.4L54 28l-18.4 7.6L28 54l-7.6-18.4L2 28l18.4-7.6z' fill='none' stroke='%23c9a84c' stroke-opacity='.16'/%3E%3C/svg%3E");opacity:.9;pointer-events:none}
+  .project-hero.cream{background:linear-gradient(180deg,#fffdf7 0%,#f8efda 100%);border:1px solid rgba(201,168,76,.35);color:var(--dark-blue)}
+  .project-hero.cream::before{content:'';position:absolute;inset:10px;border:1px solid rgba(201,168,76,.35);border-radius:120px 120px 14px 14px / 60px 60px 14px 14px;pointer-events:none}
+  .project-hero > *{position:relative}
+  .hero-tag{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#fff;font-size:12px;font-weight:800;padding:5px 16px;border-radius:30px;margin-bottom:12px;box-shadow:0 3px 10px rgba(154,122,46,.35)}
+  .hero-title{font-size:clamp(28px,8vw,42px);font-weight:900;line-height:1.2}
+  .project-hero.navy .hero-title{color:var(--gold-light)}
+  .hero-desc{font-size:14.5px;line-height:1.75;margin:8px auto 0;max-width:440px;font-weight:500}
+  .project-hero.navy .hero-desc{color:rgba(255,255,255,.85)}
+  .project-hero.cream .hero-desc{color:#3b4560}
+  .hero-desc strong{font-weight:800}
+  .project-hero.navy .hero-desc strong{color:var(--gold-light)}
+  .project-hero.cream .hero-desc strong{color:var(--gold-dark)}
+
+  /* اقتباس بإطار ذهبي خفيف */
+  .hadith{display:inline-block;margin-top:16px;padding:9px 22px;font-size:15.5px;font-weight:700;color:var(--gold-light);border:1px solid rgba(201,168,76,.75);border-radius:12px;background:rgba(201,168,76,.06);position:relative}
+  .hadith::before,.hadith::after{content:'';position:absolute;top:50%;width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .hadith::before{right:-30px;background:linear-gradient(270deg,transparent,var(--gold))}
+  .hadith::after{left:-30px}
+  .project-hero.cream .hadith{color:var(--gold-dark);background:rgba(255,255,255,.6)}
+
+  /* مزايا المصاحف */
+  .services-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px auto 0;max-width:440px}
+  .service-chip{background:#fff;border:1px solid rgba(201,168,76,.3);border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:700;color:var(--dark-blue);display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:right;line-height:1.35}
+  .service-chip svg{width:18px;height:18px;color:var(--gold-dark)}
+
+  /* ═══════════ TRUST & PROGRESS ═══════════ */
+  .trust-card{background:#fff;border-radius:18px;margin:-46px 10px 0;padding:16px 16px 12px;box-shadow:0 10px 30px rgba(13,35,70,.12);border:1px solid var(--line);position:relative;z-index:2}
+  .trust-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:#3b4560}
+  .trust-head strong{font-size:17px;font-weight:900;color:var(--dark-blue)}
+  .trust-pct{font-weight:900;color:var(--gold-dark);font-size:15px}
+  .bar{height:10px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:10px 0 4px}
+  .bar-fill{height:100%;width:0;background:linear-gradient(90deg,#9a7a2e,#c9a84c 55%,#f0d080);border-radius:20px;transition:width 1.2s cubic-bezier(.4,0,.2,1);position:relative}
+  .bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shimmer-progress 2.5s infinite}
+  .trust-goal{font-size:13px;color:#3b4560;text-align:center;font-weight:600}
+  .trust-goal strong{color:var(--dark-blue);font-weight:900}
+  .trust-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:#3b4560;font-weight:600}
+  .trust-badges span{display:inline-flex;align-items:center;gap:5px}
+  .trust-badges svg{width:15px;height:15px;color:var(--gold-dark)}
+
+  /* ═══════════ PACKAGES ═══════════ */
+  .cards-label{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(16px,4.8vw,19px);font-weight:900;color:var(--dark-blue);margin:26px 0 16px}
+  .cards-label span{white-space:nowrap}
+  .cards-label::before,.cards-label::after{content:'';flex:1 1 20px;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .cards-label::after{background:linear-gradient(270deg,transparent,var(--gold))}
+  .cards-label span::before,.cards-label span::after{content:'✦';color:var(--gold);font-size:13px;margin:0 6px}
+  .cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media (min-width:600px){.cards-grid{grid-template-columns:repeat(4,1fr)}}
+
+  .price-card{background:var(--card-bg);border:1.5px solid var(--line);border-radius:16px;padding:18px 10px 14px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;box-shadow:0 3px 10px rgba(13,35,70,.06);user-select:none;-webkit-tap-highlight-color:transparent}
+  .price-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,35,70,.1)}
+  .price-card:focus-visible{outline:3px solid rgba(201,168,76,.5);outline-offset:2px}
+  .price-card.selected{border:2px solid var(--gold);background:linear-gradient(160deg,#fffdf6,#fbf1d8);box-shadow:0 8px 24px rgba(201,168,76,.28)}
+  .price-card.featured{margin-top:6px}
+  .feature-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#fff;font-size:11px;font-weight:800;padding:3px 12px;border-radius:20px;white-space:nowrap;box-shadow:0 3px 8px rgba(154,122,46,.35)}
+  .check-mark{position:absolute;top:8px;left:8px;width:22px;height:22px;background:var(--gold);border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff}
+  .check-mark svg{width:13px;height:13px}
+  .selected > .check-mark{display:flex}
+  .card-name{font-size:14.5px;font-weight:800;color:var(--dark-blue)}
+  .card-price{font-size:34px;font-weight:900;color:var(--dark-blue);line-height:1.1;margin-top:6px;letter-spacing:-.5px}
+  .card-price small{font-size:14px;font-weight:700;color:var(--muted);margin-right:3px;letter-spacing:0}
+  .card-qty{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;font-weight:700;color:var(--mid-blue);background:rgba(45,120,200,.08);border:1px solid rgba(45,120,200,.15);border-radius:8px;padding:4px 10px}
+  .card-qty svg{width:13px;height:13px;color:var(--light-blue)}
+  .gold-style .card-qty{color:#6b5419;background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.25)}
+  .gold-style .card-qty svg{color:var(--gold-dark)}
+  .price-card.selected .card-qty{color:#6b5419;background:rgba(201,168,76,.16);border-color:rgba(201,168,76,.35)}
+
+  /* ═══════════ CUSTOM AMOUNT ═══════════ */
+  .custom-box{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;position:relative;transition:border-color .2s,box-shadow .2s}
+  .custom-box.selected{border:2px solid var(--gold);box-shadow:0 8px 24px rgba(201,168,76,.22)}
+  .custom-title{font-size:15px;font-weight:800;color:var(--dark-blue);display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .custom-title svg{width:17px;height:17px;color:var(--gold-dark)}
+  .custom-input-row{display:flex;align-items:stretch;border:1.5px solid rgba(13,35,70,.18);border-radius:12px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
+  .custom-input-row:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+  .custom-input-row input{flex:1;min-width:0;border:none;outline:none;padding:12px 14px;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;color:var(--dark-blue);background:transparent}
+  .custom-input-row input::placeholder{font-weight:500;color:#9aa3b5;font-size:15px}
+  .custom-currency{display:flex;align-items:center;padding:0 14px;background:#f3f5f9;color:var(--muted);font-weight:800;font-size:14px;border-right:1px solid rgba(13,35,70,.1)}
+  .custom-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .custom-result{font-size:13.5px;font-weight:800;color:var(--dark-blue);margin-top:6px;min-height:0}
+  .custom-result:empty{display:none}
+  .custom-result .err{color:#b3261e}
+
+  /* ═══════════ FRIDGE (unchanged layout) ═══════════ */
+  .sec-header{text-align:center;margin-bottom:24px;position:relative;z-index:1}
+  .sec-tag{display:inline-block;background:var(--gold);color:#fff;font-size:12px;font-weight:800;padding:4px 16px;border-radius:20px;margin-bottom:10px}
+  .sec-title{font-size:clamp(26px,7vw,40px);font-weight:900;color:var(--dark-blue);line-height:1.2}
+  .sec-title .highlight{color:var(--light-blue)}
+  .sec-desc{font-size:14px;color:#3b4560;margin-top:8px;font-weight:500}
   .fridge-layout{display:grid;grid-template-columns:1fr;gap:24px;max-width:780px;margin:0 auto;position:relative;z-index:1}
   @media(min-width:760px){.fridge-layout{grid-template-columns:1fr 1fr;align-items:start;gap:32px}}
-
-  /* Fridge visual - 3D model canvas */
   .fridge-visual{display:flex;flex-direction:column;align-items:center;gap:18px}
   .fridge-image-wrap{position:relative;width:100%;max-width:340px;filter:drop-shadow(0 14px 28px rgba(13,35,70,.35))}
-  .fridge-3d-container{width:100%;height:380px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e8f4fc 0%,#c8e0f0 100%);cursor:grab;position:relative;touch-action:none}
+  .fridge-3d-container{width:100%;height:340px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e8f4fc 0%,#c8e0f0 100%);cursor:grab;position:relative;touch-action:none}
   .fridge-3d-container:active{cursor:grabbing}
   .fridge-3d-container canvas{display:block;width:100%!important;height:100%!important}
   .fridge-3d-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--dark-blue);font-weight:700;background:linear-gradient(180deg,#e8f4fc,#c8e0f0);z-index:2}
   .fridge-3d-loader .spin3d{width:36px;height:36px;border:3px solid rgba(13,35,70,.15);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
   .fridge-3d-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(13,35,70,.8);color:#fff;font-size:10px;padding:4px 10px;border-radius:20px;pointer-events:none;opacity:.8;font-weight:600}
-  .fridge-empty-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(13,35,70,.75);color:#c9a84c;font-size:11px;font-weight:800;padding:5px 14px;border-radius:20px;pointer-events:none;transition:opacity .3s;z-index:3}
-  .fridge-image-wrap:not(.is-empty) .fridge-empty-hint{opacity:0}
-  @keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
-
-  /* Progress bar */
   .progress-section{width:100%;max-width:320px;background:linear-gradient(135deg,#fff,#fffaeb);border-radius:16px;padding:16px 18px;box-shadow:0 6px 20px rgba(13,35,70,.15);border:2px solid var(--gold);position:relative}
-  .progress-section::before{content:'🧊 اكتمال ثلاجة وقف';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold-dark);color:#fff;font-size:10.5px;font-weight:800;padding:3px 12px;border-radius:20px;white-space:nowrap;letter-spacing:.3px}
+  .progress-section::before{content:'اكتمال ثلاجة وقف';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold-dark);color:#fff;font-size:10.5px;font-weight:800;padding:3px 12px;border-radius:20px;white-space:nowrap}
   .progress-info{font-size:12px;color:#446;text-align:center;margin-bottom:10px;margin-top:4px}
   .progress-info strong{color:var(--dark-blue);font-size:15px;font-weight:900}
   .progress-info .raised{color:#1a8754;font-size:20px}
-  .progress-bar{height:16px;background:#e8eef5;border-radius:50px;overflow:hidden;position:relative;border:1px solid rgba(13,35,70,.08)}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#c9a84c,#f0d080);border-radius:50px;width:0%;transition:width 1s cubic-bezier(.4,0,.2,1);position:relative;box-shadow:0 0 10px rgba(201,168,76,.6)}
+  .progress-bar{height:14px;background:#e8eef5;border-radius:50px;overflow:hidden;position:relative}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#c9a84c,#f0d080);border-radius:50px;width:0%;transition:width 1s cubic-bezier(.4,0,.2,1);position:relative}
   .progress-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shimmer-progress 2.5s infinite}
   @keyframes shimmer-progress{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
   .progress-percent{text-align:center;font-weight:900;color:var(--gold-dark);font-size:15px;margin-top:8px}
+  .fridge-donations{display:flex;flex-direction:column;gap:12px}
+  .fridge-cards-grid{grid-template-columns:repeat(3,1fr)!important;gap:10px}
+  .fridge-cards-grid .price-card{padding:16px 6px 12px}
+  .fridge-cards-grid .card-price{font-size:26px}
+  .fridge-cards-grid .card-name{font-size:13px}
+  .fridge-cards-grid .card-qty{font-size:10.5px;padding:3px 6px}
+  .fridge-section-label{font-size:13px;font-weight:800;color:var(--dark-blue);text-align:center;background:rgba(255,255,255,.7);padding:6px 14px;border-radius:50px;align-self:center}
+  .section-fridge .custom-box{margin-top:0}
 
-  /* Fridge donations side */
-  .fridge-donations{display:flex;flex-direction:column;gap:14px}
-  .fridge-cards-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-  .fridge-cards-grid .price-card{padding:14px 8px 10px}
-  .fridge-cards-grid .card-badge{font-size:9.5px;padding:2px 8px}
-  .fridge-cards-grid .card-price{font-size:24px}
-  .fridge-cards-grid .card-currency{font-size:10px}
-  .fridge-cards-grid .card-qty{font-size:10px;margin-top:4px}
-  .fridge-section-label{font-size:13px;font-weight:800;color:var(--dark-blue);text-align:center;margin:4px 0 2px;background:rgba(255,255,255,.6);padding:6px 14px;border-radius:50px;align-self:center}
-  .fridge-section-label::before{content:'🧊 '}
-  .fridge-section-label.partial::before{content:'💧 '}
+  /* ═══════════ MECCA ═══════════ */
+  .section-mecca{background:linear-gradient(180deg,#fbf8f1 0%,#f5eedd 100%)}
+  .mecca-hero{background:radial-gradient(120% 90% at 50% 0%,#1d3a6b 0%,#0d2346 55%,#0a1b38 100%);border-radius:22px;padding:22px 18px 26px;text-align:center;color:#fff;position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+  .mecca-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 1l6 15 15 6-15 6-6 15-6-15L1 22l15-6z' fill='none' stroke='%23c9a84c' stroke-opacity='.2'/%3E%3Crect x='15' y='15' width='14' height='14' transform='rotate(45 22 22)' fill='none' stroke='%23c9a84c' stroke-opacity='.12'/%3E%3C/svg%3E");pointer-events:none}
+  .mecca-hero::after{content:'';position:absolute;inset:12px 12px -40px;border:1.5px solid rgba(201,168,76,.55);border-radius:50% 50% 0 0 / 70px 70px 0 0;pointer-events:none}
+  .mecca-hero > *{position:relative;z-index:1}
+  .mecca-emblem{display:block;width:78px;height:78px;margin:0 auto 6px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+  .mecca-hero .hero-tag{background:rgba(201,168,76,.15);border:1px solid var(--gold);color:var(--gold-light);box-shadow:none}
+  .mecca-hero .hero-title{color:#fff}
+  .mecca-hero .hero-desc{color:rgba(255,255,255,.88)}
+  .mecca-tabs{display:flex;gap:6px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;justify-content:safe center;flex-wrap:nowrap}
+  .mecca-tabs::-webkit-scrollbar{display:none}
+  .mecca-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(13,35,70,.15);background:#fff;color:var(--dark-blue);border-radius:30px;padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .mecca-tab svg{width:14px;height:14px;color:var(--gold-dark)}
+  .mecca-tab.on{background:var(--dark-blue);color:#fff;border-color:var(--gold);box-shadow:0 4px 14px rgba(13,35,70,.25)}
+  .mecca-tab.on svg{color:var(--gold-light)}
+  .mecca-block{margin-top:18px}
+  .mecca-block[hidden]{display:none}
+  .mecca-sub{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900;color:var(--dark-blue);line-height:1.4}
+  .mecca-sub svg{width:20px;height:20px;color:var(--light-blue);flex-shrink:0}
+  .mecca-sub.gold svg{color:var(--gold-dark)}
+  .mecca-sub-desc{font-size:13.5px;color:#3b4560;margin-top:4px;line-height:1.7}
+  .trust-card.flat{margin:12px 0 16px}
+  .mecca-grid{grid-template-columns:repeat(2,1fr)!important}
+  .target-row{display:flex;gap:6px;margin-bottom:10px}
+  .target-row[hidden]{display:none}
+  .target-chip{flex:1;border:1.5px solid rgba(13,35,70,.15);background:#fff;border-radius:10px;padding:7px 6px;font-size:12.5px;font-weight:800;color:var(--dark-blue);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .target-chip svg{width:14px;height:14px;color:var(--gold-dark)}
+  .target-chip.on{border-color:var(--gold);background:#fffaf0}
+  .mecca-trust{margin-top:14px;background:#fff;border:1px solid rgba(201,168,76,.35);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+  .mecca-trust div{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:700;color:#3b4560;line-height:1.6}
+  .mecca-trust svg{width:18px;height:18px;color:var(--gold-dark);flex-shrink:0;margin-top:1px}
 
-  /* Custom single (partial donation) */
-  .custom-single{background:rgba(255,255,255,.95);border:2px dashed rgba(201,168,76,.5);border-radius:18px;padding:14px;text-align:center}
-  .custom-single .check-mark{display:none;position:absolute;top:8px;left:8px;width:24px;height:24px;background:var(--gold);border-radius:50%;align-items:center;justify-content:center;color:white;font-weight:900;font-size:13px}
-  .custom-single.selected{border-style:solid;border-color:var(--gold);background:linear-gradient(145deg,#fffbf0,#fff8e0);position:relative}
-  .custom-single.selected .check-mark{display:flex}
-  .custom-single-row{display:flex;gap:8px;align-items:stretch;margin:8px auto 8px;max-width:260px}
-  .custom-single-row input{flex:1;padding:11px 12px;border:1.5px solid rgba(45,120,200,.25);border-radius:10px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:800;color:var(--dark-blue);text-align:center;background:white;outline:none}
-  .custom-single-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
-  .custom-single-row .currency-tag{display:flex;align-items:center;padding:0 12px;background:var(--gold-dark);color:white;border-radius:10px;font-weight:700;font-size:13px}
-  .custom-single-hint{font-size:11px;color:#668;margin-top:4px}
-  .custom-single-result{font-size:12px;font-weight:700;color:var(--dark-blue);margin-top:6px;min-height:18px}
-  .custom-single-confirm{margin-top:8px;background:var(--gold-dark);color:white;border:none;padding:9px 24px;border-radius:50px;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
-  .custom-single-confirm:hover{background:var(--gold);transform:translateY(-1px)}
+  /* ═══════════ STICKY PAY BAR ═══════════ */
+  .paybar{position:fixed;left:0;right:0;bottom:0;z-index:1500;background:var(--dark-blue);border-top:3px solid var(--gold);padding:10px 14px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(13,35,70,.25)}
+  .paybar-inner{max-width:560px;margin:0 auto}
+  .paybar-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#b8923a,#d9b65a 55%,#e8c96f);color:var(--dark-blue);border:none;border-radius:14px;padding:14px 12px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(201,168,76,.35);transition:transform .15s,filter .15s}
+  .paybar-btn:hover{filter:brightness(1.05)}
+  .paybar-btn:active{transform:scale(.985)}
+  .paybar-btn svg{width:18px;height:18px}
+  .paybar-btn .dot{opacity:.6}
+  .pay-logos{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .pay-logo{height:24px;min-width:40px;padding:0 7px;border-radius:5px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--dark-blue);border:1px solid rgba(13,35,70,.12)}
+  .pay-logo svg{height:14px;width:auto}
+  .pay-logo.visa{color:#1a1f71;font-style:italic;font-weight:900;font-size:13px;letter-spacing:.5px;font-family:Arial,sans-serif}
+  .pay-logo.apple{background:#000;color:#fff;border-color:#000;font-family:-apple-system,Arial,sans-serif;font-size:12px;font-weight:600}
+  .pay-logo.apple svg{height:13px;fill:#fff}
+  .pay-note{text-align:center;font-size:11px;color:rgba(255,255,255,.65);margin-top:6px;display:flex;align-items:center;justify-content:center;gap:5px}
+  .pay-note svg{width:12px;height:12px;color:var(--gold)}
 
-  /* ═══════════════ CELEBRATION ANIMATION ═══════════════ */
+  /* ═══════════ MODALS ═══════════ */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,35,70,.7);z-index:2000;align-items:center;justify-content:center;padding:16px}
+  .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal{background:#fff;border-radius:24px;padding:26px 20px 20px;max-width:440px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);position:relative;overscroll-behavior:contain}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .modal-close{position:absolute;top:14px;left:14px;width:34px;height:34px;background:#f0f3f8;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#446;z-index:2}
+  .modal-close svg{width:16px;height:16px}
+  .modal-header{text-align:center;margin-bottom:18px}
+  .modal-icon{width:62px;height:62px;margin:0 auto 10px;border-radius:18px;background:linear-gradient(160deg,#fffaf0,#f6ead0);border:1px solid rgba(201,168,76,.45);display:flex;align-items:center;justify-content:center;color:var(--gold-dark)}
+  .modal-icon svg{width:32px;height:32px}
+  .modal-title{font-size:21px;font-weight:900;color:var(--dark-blue)}
+  .modal-subtitle{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .modal-summary{background:linear-gradient(160deg,#f7f9fd,#eef2f9);border-radius:16px;padding:14px 16px;margin-bottom:18px;border:1px solid rgba(45,120,200,.15)}
+  .modal-summary-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;padding:4px 0;color:var(--muted)}
+  .modal-summary-row strong{color:var(--dark-blue);font-weight:700;text-align:left}
+  .m-change-btn{background:none;border:none;color:var(--light-blue);font-size:12.5px;font-weight:800;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+  .m-pkgs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0 4px}
+  .m-pkgs[hidden]{display:none}
+  .m-pkg{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;color:var(--dark-blue);cursor:pointer;line-height:1.3}
+  .m-pkg b{display:block;font-size:13.5px;font-weight:900}
+  .m-pkg.on{border-color:var(--gold);background:#fffaf0}
+  .modal-total{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed rgba(13,35,70,.18);margin-top:10px;padding-top:12px}
+  .modal-total span{font-size:15px;font-weight:800;color:var(--dark-blue)}
+  .modal-total strong{font-size:32px;font-weight:900;color:var(--dark-blue);line-height:1}
+  .modal-total strong small{font-size:16px;color:var(--gold-dark);font-weight:800;margin-right:4px}
+
+  .form-group{margin-bottom:14px}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .form-group label,.label-row label{display:block;font-size:13.5px;font-weight:800;color:var(--dark-blue)}
+  .form-group label .opt{font-weight:500;color:var(--muted);font-size:12px}
+  .form-group input[type=text],.form-group input[type=tel]{width:100%;padding:12px 14px;border:1.5px solid rgba(13,35,70,.18);border-radius:12px;font-family:'Tajawal',sans-serif;font-size:15px;color:var(--dark-blue);background:#fff;direction:rtl}
+  .form-group input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+  .form-group input:disabled{background:#f6f2e6;color:var(--gold-dark);font-weight:800}
+  .form-hint{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .anon-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid rgba(201,168,76,.5);background:#fffaf0;color:var(--gold-dark);border-radius:20px;padding:4px 12px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .anon-btn svg{width:13px;height:13px}
+  .anon-btn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .phone-row{display:flex;align-items:stretch;border:1.5px solid rgba(13,35,70,.18);border-radius:12px;overflow:hidden;direction:ltr}
+  .phone-row:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
+  .phone-row .cc{display:flex;align-items:center;padding:0 12px;background:#f3f5f9;color:var(--dark-blue);font-weight:800;font-size:14px;border-right:1px solid rgba(13,35,70,.1)}
+  .form-group .phone-row input{border:none;border-radius:0;direction:ltr;text-align:left;box-shadow:none!important}
+
+  .univ-question{margin-bottom:14px}
+  .univ-question .q{font-size:13.5px;font-weight:800;color:var(--dark-blue);margin-bottom:8px;line-height:1.5}
+  .yn-row{display:flex;gap:8px}
+  .yn-btn{flex:1;padding:10px 6px;border-radius:12px;border:1.5px solid rgba(13,35,70,.18);background:#fff;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--dark-blue);display:flex;align-items:center;justify-content:center;gap:6px}
+  .yn-btn .radio{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(13,35,70,.3);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+  .yn-btn.on{border-color:var(--gold);background:#fffaf0}
+  .yn-btn.on .radio{border-color:var(--gold);background:var(--gold)}
+  .yn-btn.on .radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+
+  .consent{display:flex;align-items:flex-start;gap:9px;background:#f7f9fd;border:1px solid rgba(45,120,200,.15);border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12.5px;line-height:1.7;color:#3b4560;cursor:pointer}
+  .consent[hidden]{display:none}
+  .consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--dark-blue);flex-shrink:0;cursor:pointer}
+  .link-btn{background:none;border:none;padding:0;color:var(--light-blue);font-weight:800;font-size:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .form-error{color:#b3261e;font-size:12.5px;font-weight:700;text-align:center;margin-bottom:10px}
+  .form-error:empty{display:none}
+
+  .form-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0d2346,#1a3a6e);color:#fff;border:1.5px solid var(--gold);padding:15px 12px;border-radius:14px;font-size:16.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(13,35,70,.3)}
+  .form-submit svg{width:18px;height:18px;color:var(--gold-light)}
+  .form-submit .amt{color:var(--gold-light);font-weight:900}
+  .form-submit:disabled{opacity:.7;cursor:not-allowed}
+  .form-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.6}
+  .modal .pay-logos{margin-top:10px}
+
+  .policy-modal .modal{max-width:560px;padding:24px 20px}
+  .policy-body{font-size:14px;line-height:1.9;color:#2b3550}
+  .policy-body h1{font-size:20px;font-weight:900;color:var(--dark-blue);margin:0 0 8px 40px}
+  .policy-body h2{font-size:15.5px;font-weight:900;color:var(--dark-blue);margin:16px 0 4px}
+  .policy-body ul{padding-right:20px;margin:4px 0}
+  .policy-body .updated{font-size:12px;color:var(--muted)}
+  .policy-loading{text-align:center;padding:30px;color:var(--muted)}
+
+  /* ═══════════ FOOTER ═══════════ */
+  .footer{background:var(--dark-blue);color:#fff;padding:24px 20px calc(var(--paybar-h) + 24px + env(safe-area-inset-bottom));text-align:center}
+  .footer-contact{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+  .footer-contact a{color:var(--gold-light);text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .footer-contact svg{width:16px;height:16px}
+  .footer-legal{display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;font-size:12.5px;margin:4px 0 6px}
+  .footer-legal a{color:rgba(255,255,255,.8);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.4)}
+  .footer-legal a:hover{color:var(--gold-light)}
+  .footer-sep{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px auto}
+  .footer-copy{font-size:12px;color:rgba(255,255,255,.45)}
+
+  /* ═══════════ CELEBRATION ═══════════ */
   .celebration-overlay{display:none;position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at center,rgba(13,35,70,.85),rgba(13,35,70,.95));align-items:center;justify-content:center;padding:20px;animation:fadeIn .4s ease}
   .celebration-overlay.open{display:flex}
   .celebration-card{background:linear-gradient(145deg,#fff,#fffaeb);border-radius:28px;padding:36px 30px;max-width:440px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;animation:popIn .6s cubic-bezier(.34,1.56,.64,1);border:3px solid var(--gold)}
@@ -129,15 +333,8 @@
   .celebration-title{font-size:26px;font-weight:900;color:var(--gold-dark);margin-bottom:8px;line-height:1.3}
   .celebration-msg{font-size:15px;color:var(--dark-blue);line-height:1.8;margin-bottom:20px;font-weight:500}
   .celebration-msg strong{color:var(--gold-dark);font-weight:900}
-
-  /* Confetti particles */
   .confetti{position:absolute;top:-20px;width:10px;height:10px;opacity:0;animation:confetti-fall 3s linear infinite}
-  @keyframes confetti-fall{
-    0%{opacity:1;transform:translateY(0) rotate(0deg)}
-    100%{opacity:0;transform:translateY(120vh) rotate(720deg)}
-  }
-
-  /* Gift section */
+  @keyframes confetti-fall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(120vh) rotate(720deg)}}
   .gift-section{background:#f5f9ff;border-radius:16px;padding:14px;margin-top:10px;border:1.5px solid rgba(45,120,200,.15)}
   .gift-title{font-size:14px;font-weight:800;color:var(--dark-blue);margin-bottom:8px;display:flex;align-items:center;gap:6px;justify-content:center}
   .gift-subtitle{font-size:11px;color:#668;margin-bottom:10px;text-align:center}
@@ -147,197 +344,112 @@
   .gift-row input:focus{border-color:var(--gold)}
   .gift-row .num-label{font-size:11px;font-weight:700;color:#779;width:22px;text-align:center}
   .gift-buttons{display:flex;gap:8px;margin-top:6px}
-  .gift-send-btn{flex:1;background:#25d366;color:#fff;border:none;padding:11px;border-radius:50px;font-family:'Tajawal',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
-  .gift-send-btn:hover{background:#1ea952;transform:translateY(-1px)}
-  .gift-skip-btn{flex:1;background:#fff;color:#779;border:1.5px solid #e0e5ef;padding:11px;border-radius:50px;font-family:'Tajawal',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s}
-  .gift-skip-btn:hover{background:#f5f7fa}
+  .gift-send-btn{flex:1;background:#25d366;color:#fff;border:none;padding:11px;border-radius:50px;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .gift-skip-btn{flex:1;background:#fff;color:#779;border:1.5px solid #e0e5ef;padding:11px;border-radius:50px;font-weight:700;font-size:13px;cursor:pointer}
   .celebration-close{background:none;border:none;color:var(--gold-dark);font-size:13px;font-weight:700;cursor:pointer;margin-top:8px;text-decoration:underline}
 
-  .sec-header{text-align:center;margin-bottom:30px;position:relative;z-index:1}
-  .sec-tag{display:inline-block;background:var(--dark-blue);color:var(--gold-light);font-size:11px;font-weight:700;padding:4px 16px;border-radius:20px;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
-  .sec-tag.gold{background:var(--gold-dark);color:#fff}
-  .sec-title{font-size:clamp(26px,7vw,44px);font-weight:900;color:var(--dark-blue);line-height:1.2}
-  .sec-title .highlight{color:var(--light-blue)}
-  .sec-title .highlight-gold{color:var(--gold-dark)}
-  .sec-desc{font-size:14px;color:#446;margin-top:8px;font-weight:500}
-  .sec-hadith{background:var(--dark-blue);color:var(--gold-light);font-size:15px;font-weight:700;padding:10px 20px;border-radius:8px;display:inline-block;margin-top:10px;border:1px solid var(--gold-dark)}
-
-  .goal-banner{background:linear-gradient(135deg,var(--dark-blue),var(--mid-blue));border:2px solid var(--gold);border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:16px;margin:0 auto 28px;max-width:560px;position:relative;z-index:1;box-shadow:0 8px 30px rgba(13,35,70,.25)}
-  .goal-icon{width:56px;height:56px;flex-shrink:0;background:rgba(201,168,76,.15);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
-  .goal-text{color:#fff}
-  .goal-text strong{font-size:22px;font-weight:900;color:var(--gold-light);display:block}
-  .goal-text span{font-size:13px;opacity:.85}
-
-  .services-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 28px;max-width:620px;position:relative;z-index:1}
-  .service-chip{background:var(--card-bg);border:1.5px solid rgba(45,120,200,.2);border-radius:12px;padding:10px 14px;text-align:center;font-size:12px;font-weight:600;color:var(--dark-blue);min-width:80px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
-  .service-chip .icon{font-size:22px;display:block;margin-bottom:4px}
-
-  .cards-label{text-align:center;font-size:15px;font-weight:700;color:var(--dark-blue);margin-bottom:14px;position:relative;z-index:1}
-  .cards-label::before,.cards-label::after{content:'✦';color:var(--gold);margin:0 8px;font-size:12px}
-  .cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px;margin:0 auto 24px;position:relative;z-index:1}
-  @media (min-width:600px){.cards-grid{grid-template-columns:repeat(4,1fr);max-width:700px}}
-
-  .price-card{background:var(--card-bg);border:2px solid rgba(45,120,200,.2);border-radius:18px;padding:18px 12px 14px;text-align:center;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);user-select:none}
-  .price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--light-blue),var(--sky-blue));opacity:0;transition:opacity .2s}
-  .price-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(45,120,200,.18);border-color:var(--light-blue)}
-  .price-card:hover::before{opacity:1}
-  .price-card.selected{border-color:var(--gold);background:linear-gradient(145deg,#fffbf0,#fff8e0);box-shadow:0 8px 32px rgba(201,168,76,.3),0 0 0 3px rgba(201,168,76,.15);transform:translateY(-4px) scale(1.02)}
-  .price-card.selected::before{background:linear-gradient(90deg,var(--gold-dark),var(--gold));opacity:1}
-  .price-card.selected .card-badge{background:var(--gold-dark)}
-  .check-mark{position:absolute;top:8px;left:8px;width:22px;height:22px;background:var(--gold);border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900}
-  .price-card.selected .check-mark{display:flex}
-
-  .card-badge{display:inline-block;background:var(--mid-blue);color:#fff;font-size:11px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:10px}
-  .card-price{font-size:clamp(24px,6vw,36px);font-weight:900;color:var(--dark-blue);line-height:1}
-  .card-currency{font-size:12px;color:#668;font-weight:600;margin-top:2px}
-  .card-qty{margin-top:8px;font-size:12px;font-weight:600;color:var(--light-blue);background:rgba(45,120,200,.08);border-radius:8px;padding:4px 8px}
-  .price-card.selected .card-qty{color:var(--gold-dark);background:rgba(201,168,76,.12)}
-  .cards-grid.gold-style .price-card::before{background:linear-gradient(90deg,var(--gold-dark),var(--gold))}
-  .cards-grid.gold-style .price-card:hover{border-color:var(--gold)}
-  .cards-grid.gold-style .price-card.selected{border-color:var(--gold-dark)}
-  .cards-grid.gold-style .card-badge{background:var(--gold-dark)}
-
-  /* ── بطاقة المبلغ المخصص ── */
-  .custom-card{grid-column:span 2;background:linear-gradient(145deg,#f5f9ff,#e8f1fb);border:2px dashed rgba(45,120,200,.4)}
-  @media (min-width:600px){.custom-card{grid-column:span 4}}
-  .cards-grid.gold-style .custom-card{background:linear-gradient(145deg,#fdf9ed,#f7eedb);border:2px dashed rgba(201,168,76,.5)}
-  .custom-card .card-badge{display:inline-block;margin-bottom:12px}
-  .custom-input-row{display:flex;gap:8px;align-items:stretch;margin:8px auto 10px;max-width:280px}
-  .custom-input-row input{flex:1;padding:12px 14px;border:2px solid rgba(45,120,200,.25);border-radius:12px;font-family:'Tajawal',sans-serif;font-size:18px;font-weight:800;color:var(--dark-blue);text-align:center;background:white;outline:none;transition:border-color .2s}
-  .custom-input-row input:focus{border-color:var(--light-blue);box-shadow:0 0 0 3px rgba(45,120,200,.15)}
-  .cards-grid.gold-style .custom-input-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.15)}
-  .custom-input-row .custom-currency{display:flex;align-items:center;padding:0 14px;background:var(--dark-blue);color:white;border-radius:12px;font-weight:700;font-size:14px}
-  .cards-grid.gold-style .custom-input-row .custom-currency{background:var(--gold-dark)}
-  .custom-confirm-btn{margin-top:6px;background:var(--dark-blue);color:white;border:none;padding:10px 28px;border-radius:50px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s}
-  .custom-confirm-btn:hover{background:var(--mid-blue);transform:translateY(-1px)}
-  .cards-grid.gold-style .custom-confirm-btn{background:var(--gold-dark)}
-  .cards-grid.gold-style .custom-confirm-btn:hover{background:var(--gold)}
-  .custom-card.selected{border-style:solid}
-  .custom-card .check-mark{top:8px;left:8px}
-
-  .pay-section{text-align:center;position:relative;z-index:1;padding-top:4px}
-  .pay-selection-info{font-size:13px;color:#557;margin-bottom:10px;min-height:20px;transition:all .3s}
-  .pay-btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0d2346,#1a3a6e);color:#fff;border:none;padding:14px 36px;border-radius:50px;font-size:17px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(13,35,70,.3);transition:all .3s;border:2px solid transparent;opacity:.5;pointer-events:none;position:relative;overflow:hidden}
-  .pay-btn.active{opacity:1;pointer-events:all;border-color:var(--gold);background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--dark-blue);box-shadow:0 8px 32px rgba(201,168,76,.4)}
-  .pay-btn.active:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 40px rgba(201,168,76,.5)}
-  .pay-btn svg{width:20px;height:20px}
-
-  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(13,35,70,.75);z-index:2000;align-items:center;justify-content:center;padding:20px}
-  .modal-overlay.open{display:flex;animation:fadeIn .2s ease}
-  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .modal{background:#fff;border-radius:24px;padding:32px 28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:slideUp .3s cubic-bezier(.34,1.56,.64,1);position:relative}
-  @keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .modal-close{position:absolute;top:16px;left:16px;width:32px;height:32px;background:#f0f3f8;border:none;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:#446}
-  .modal-header{text-align:center;margin-bottom:24px}
-  .modal-icon{font-size:48px;margin-bottom:8px}
-  .modal-title{font-size:20px;font-weight:900;color:var(--dark-blue)}
-  .modal-subtitle{font-size:13px;color:#668;margin-top:4px}
-  .modal-summary{background:var(--off-white);border-radius:12px;padding:14px 16px;margin-bottom:20px;border:1px solid rgba(45,120,200,.15)}
-  .modal-summary-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0;color:#446}
-  .modal-summary-row strong{color:var(--dark-blue);font-weight:700}
-  .modal-summary-row.total{border-top:1px solid rgba(0,0,0,.1);margin-top:8px;padding-top:10px;font-size:15px;font-weight:800;color:var(--dark-blue)}
-  .modal-summary-row.total strong{color:var(--gold-dark);font-size:18px}
-
-  .form-group{margin-bottom:14px}
-  .form-group label{display:block;font-size:13px;font-weight:700;color:var(--dark-blue);margin-bottom:6px}
-  .form-group input{width:100%;padding:11px 14px;border:1.5px solid rgba(45,120,200,.25);border-radius:10px;font-family:'Tajawal',sans-serif;font-size:14px;color:var(--dark-blue);background:#fff;direction:rtl}
-  .form-group input:focus{outline:none;border-color:var(--light-blue);box-shadow:0 0 0 3px rgba(45,120,200,.1)}
-
-  .univ-question{background:linear-gradient(135deg,#f0f6ff,#e8f0fc);border:1.5px solid rgba(45,120,200,.2);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-  .univ-question label{display:block;font-size:13px;font-weight:700;color:var(--dark-blue);margin-bottom:10px}
-  .univ-question label span{display:inline-block;background:var(--dark-blue);color:var(--gold-light);font-size:10px;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
-  .yn-row{display:flex;gap:10px}
-  .yn-btn{flex:1;padding:9px 0;border-radius:10px;border:2px solid rgba(45,120,200,.25);background:#fff;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:700;cursor:pointer;color:var(--dark-blue);display:flex;align-items:center;justify-content:center;gap:6px}
-  .yn-btn.yn-selected-yes{background:linear-gradient(135deg,#e6f4ea,#d4edda);border-color:#2d8a4e;color:#1a5c32}
-  .yn-btn.yn-selected-no{background:linear-gradient(135deg,#fef0f0,#fde8e8);border-color:#c0392b;color:#922b21}
-
-  .form-submit{width:100%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:var(--dark-blue);border:none;padding:14px;border-radius:50px;font-size:16px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(201,168,76,.35);margin-top:4px}
-  .form-submit:disabled{opacity:.6;cursor:not-allowed}
-  .form-note{font-size:11px;color:#889;text-align:center;margin-top:10px;line-height:1.6}
-
-  .footer{background:var(--dark-blue);color:#fff;padding:24px 20px;text-align:center}
-  .footer-contact{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:12px}
-  .footer-contact a{color:var(--gold-light);text-decoration:none;font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px}
-  .footer-sep{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px auto}
-  .footer-copy{font-size:12px;color:rgba(255,255,255,.45)}
+  .toast{position:fixed;left:50%;bottom:calc(var(--paybar-h) + 16px);transform:translateX(-50%) translateY(20px);background:var(--dark-blue);color:#fff;padding:9px 18px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:4000;border:1px solid var(--gold)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   .spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
+<!-- ═══════════ SVG ICON SPRITE (أيقونات خطية) ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S5.5 9.6 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.7 12 2.7z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M11.5 7.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L8.5 9.8l2-.3z"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 10h14M8.5 5.5v2M8.5 13v3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v9h-11zM13.5 9.5h4l3 3V15h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5a2 2 0 0 1 2-2h2.2l1.5-2h6.6l1.5 2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l1.8 1.8L14.8 7.3M8.5 14.2L7 21l5-2.5 5 2.5-1.5-6.8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></symbol>
+    <symbol id="i-mosque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M7 12a5 5 0 0 1 10 0M5.5 12h13v9h-13zM10 21v-4a2 2 0 0 1 4 0v4M2.5 21V10.5M2.5 10.5l.8-2 .8 2M2.5 21h19"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-kaaba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 7.5L12 3.5l8.5 4v9.5L12 21l-8.5-4z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5V21"/><path d="M3.5 10.5l8.5 4 8.5-4" stroke-width="2.4"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.4 2 4.9 5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35z"/><path d="M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zM20.52 3.45A11.82 11.82 0 0 0 12.05 0C5.46 0 .1 5.33.1 11.89c0 2.1.55 4.14 1.6 5.95L0 24l6.34-1.65a11.88 11.88 0 0 0 5.71 1.45h.01c6.58 0 11.95-5.34 11.95-11.89 0-3.18-1.24-6.16-3.49-8.41z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C4 18.38 2.97 15.57 2.97 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z"/></symbol>
+  </defs>
+</svg>
+
+<h1 class="sr-only">مشاريع خيرية — اللؤلؤ الرطب للأعمال</h1>
+
+<!-- ═══════════ HEADER ═══════════ -->
 <nav class="navbar">
-  <div class="navbar-logo">
+  <a class="navbar-logo" href="#water" aria-label="اللؤلؤ الرطب للأعمال">
     <div class="logo-circle">
-      <img src="images/logo.png" alt="شعار اللؤلؤ الرطب" onerror="this.style.display='none';this.parentElement.style.background='var(--light-blue)';this.parentElement.innerHTML='<span style=&quot;color:#fff;font-weight:900;font-size:13px&quot;>اللؤلؤ</span>'">
+      <img src="images/logo.png" alt="شعار اللؤلؤ الرطب" onerror="this.style.display='none';this.parentElement.style.background='var(--light-blue)';this.parentElement.innerHTML='<span style=&quot;color:#fff;font-weight:900;font-size:11px&quot;>اللؤلؤ</span>'">
     </div>
     <div class="logo-text">اللؤلؤ الرطب للأعمال<div class="logo-sub">Lulu Alrutub Business</div></div>
-  </div>
-  <div class="navbar-contact">
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 0C5.148 0 0 5.148 0 11.5c0 2.064.553 4 1.5 5.672L0 23l5.984-1.471A11.455 11.455 0 0 0 11.5 23C17.852 23 23 17.852 23 11.5S17.852 0 11.5 0zm0 21c-1.836 0-3.556-.498-5.03-1.358l-.36-.213-3.553.874.903-3.468-.235-.376A9.433 9.433 0 0 1 2 11.5C2 6.262 6.262 2 11.5 2S21 6.262 21 11.5 16.738 21 11.5 21z"/></svg>
-    95777545
+  </a>
+  <div class="navbar-actions">
+    <a class="nav-icon-btn" href="https://wa.me/96895777545" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب 95777545"><svg><use href="#i-wa"/></svg></a>
+    <button class="nav-icon-btn" type="button" onclick="sharePage()" aria-label="مشاركة الصفحة"><svg><use href="#i-share"/></svg></button>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-ornament">❧ ✦ ❧</div>
-  <h1>مشاريع <span>خيرية</span> مبارَكة</h1>
-  <p>صدقة جارية وأجر لا ينقطع بإذن الله</p>
-  <div class="gold-divider"><span>✦</span></div>
-</header>
-
-<!-- WATER SECTION -->
-<section class="section section-water">
-  <div class="sec-header">
-    <span class="sec-tag">صدقة جارية</span>
-    <h2 class="sec-title">مشروع <span class="highlight">سُقيا</span> الماء</h2>
-    <p class="sec-desc">صدقة جارية وأجر لا ينقطع بإذن الله</p>
-    <div class="sec-hadith">"ليس صدقة أعظم أجرًا من الماء"</div>
-  </div>
-
-  <div class="goal-banner">
-    <div class="goal-icon">💧</div>
-    <div class="goal-text"><strong>سُقيا الماء</strong><span>توزيع كراتين الماء في مساجد سلطنة عُمان</span></div>
-  </div>
-
-  <p class="cards-label">اختر مساهمتك</p>
-  <div class="cards-grid" id="water-cards">
-    <div class="price-card" onclick="selectCard(this,'water','سهم البئر',5,'7 كراتين ماء')"><div class="check-mark">✓</div><div class="card-badge">سهم البئر</div><div class="card-price">5</div><div class="card-currency">ريال عُماني</div><div class="card-qty">💧 7 كراتين ماء</div></div>
-    <div class="price-card" onclick="selectCard(this,'water','سهم الريان',10,'14 كرتون ماء')"><div class="check-mark">✓</div><div class="card-badge">سهم الريان</div><div class="card-price">10</div><div class="card-currency">ريال عُماني</div><div class="card-qty">💧 14 كرتون ماء</div></div>
-    <div class="price-card" onclick="selectCard(this,'water','سهم الغيث',15,'21 كرتون ماء')"><div class="check-mark">✓</div><div class="card-badge">سهم الغيث</div><div class="card-price">15</div><div class="card-currency">ريال عُماني</div><div class="card-qty">💧 21 كرتون ماء</div></div>
-    <div class="price-card" onclick="selectCard(this,'water','سهم النهر',20,'28 كرتون ماء')"><div class="check-mark">✓</div><div class="card-badge">سهم النهر</div><div class="card-price">20</div><div class="card-currency">ريال عُماني</div><div class="card-qty">💧 28 كرتون ماء</div></div>
-    <div class="price-card custom-card" id="water-custom-card">
-      <div class="check-mark">✓</div>
-      <div class="card-badge">💧 مبلغ مخصص — حدد سهمك</div>
-      <div class="custom-input-row">
-        <input type="number" min="1" step="1" placeholder="أدخل المبلغ" id="water-custom-amount" oninput="updateCustomQty('water')">
-        <span class="custom-currency">ريال</span>
-      </div>
-      <div class="card-qty" id="water-custom-qty">💧 كل ريال = كرتون ماء واحد</div>
-      <button class="custom-confirm-btn" onclick="selectCustomCard('water')">تأكيد المبلغ ✓</button>
+<!-- ═══════════ WATER SECTION ═══════════ -->
+<section class="section section-water" id="water" data-project="water">
+  <div class="wrap">
+    <div class="project-hero navy">
+      <span class="hero-tag"><svg class="ico"><use href="#i-sparkle"/></svg> مشروع صدقة جارية</span>
+      <h2 class="hero-title">مشروع سُقيا الماء</h2>
+      <p class="hero-desc">توزيع كراتين مياه مبرّدة <strong>(40 عبوة × 200 مل)</strong> على مساجد سلطنة عُمان</p>
+      <div class="hadith">«لَيْسَ صَدَقَةٌ أَعْظَمَ أَجْرًا مِنَ الْمَاءِ»</div>
     </div>
-  </div>
 
-  <div class="pay-section">
-    <p class="pay-selection-info" id="water-info">اختر الباقة المناسبة أعلاه</p>
-    <button class="pay-btn" id="water-pay-btn" onclick="openModal('water')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      ادفع الآن وتصدّق
-    </button>
+    <div class="trust-card" id="water-trust">
+      <div class="trust-progress" id="water-progress" hidden>
+        <div class="trust-head"><span>تم توزيع <strong id="water-raised">0</strong> كرتون من هدف <span id="water-target">20,000</span> كرتون</span><span class="trust-pct" id="water-pct">0%</span></div>
+        <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="water-bar"><div class="bar-fill" id="water-fill"></div></div>
+      </div>
+      <div class="trust-goal" id="water-goal">هدف المرحلة: <strong>20,000 كرتون ماء</strong></div>
+      <div class="trust-badges">
+        <span><svg><use href="#i-truck"/></svg>توصيل مباشر للمساجد</span>
+        <span><svg><use href="#i-camera"/></svg>توثيق بالصور</span>
+        <span><svg><use href="#i-bell"/></svg>إشعار فوري للمتبرع</span>
+      </div>
+    </div>
+
+    <h3 class="cards-label"><span>اختر مساهمتك</span></h3>
+    <div class="cards-grid" id="water-cards" role="radiogroup" aria-label="باقات سقيا الماء"></div>
+
+    <div class="custom-box" id="water-custom-card">
+      <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+      <label class="custom-title" for="water-custom-amount"><svg><use href="#i-edit"/></svg>تبرع بمبلغ مخصص</label>
+      <div class="custom-input-row">
+        <input type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="أدخل المبلغ بالريال العُماني" id="water-custom-amount" oninput="onCustomInput('water')">
+        <span class="custom-currency">ر.ع</span>
+      </div>
+      <div class="custom-result" id="water-custom-result" aria-live="polite"></div>
+      <div class="custom-hint" id="water-custom-hint"></div>
+    </div>
   </div>
 </section>
 
-<!-- FRIDGE SECTION -->
-<section class="section section-fridge">
+<!-- ═══════════ FRIDGE SECTION ═══════════ -->
+<section class="section section-fridge" id="fridge" data-project="fridge">
   <div class="sec-header">
-    <span class="sec-tag" style="background:#c9a84c;color:#fff">✨ مشروع جديد</span>
+    <span class="sec-tag">✨ مشروع جديد</span>
     <h2 class="sec-title">وقف <span class="highlight">الثلاجات</span></h2>
     <p class="sec-desc">أفضل هدية تُهدى — ثلاجات وقف خير للمساجد ومراكز القرآن</p>
   </div>
 
   <div class="fridge-layout">
-    <!-- Visual side -->
     <div class="fridge-visual">
       <div class="fridge-image-wrap" id="fridge-wrap">
         <div class="fridge-3d-container" id="fridge-3d-container">
@@ -346,157 +458,252 @@
             <div>جاري تحميل المجسم...</div>
           </div>
         </div>
-        <div class="fridge-3d-hint">🖱️ اسحب لتدوير الثلاجة</div>
+        <div class="fridge-3d-hint">اسحب لتدوير الثلاجة</div>
       </div>
 
       <div class="progress-section">
         <div class="progress-info">
           <span>تم جمع</span> <strong class="raised" id="raised-amount">0</strong>
           <span>من أصل</span> <strong id="target-amount">230</strong>
-          <span>ريال</span>
+          <span>ر.ع</span>
         </div>
         <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
         <div class="progress-percent" id="progress-percent">0%</div>
       </div>
     </div>
 
-    <!-- Donations side -->
     <div class="fridge-donations">
       <div class="fridge-section-label">ثلاجة كاملة — وقف دائم</div>
-      <div class="cards-grid fridge-cards-grid gold-style" id="fridge-cards">
-        <div class="price-card" onclick="selectCard(this,'fridge','ثلاجة عرض الخير',230,'ثلاجة + 20 كرتون ماء')">
-          <div class="check-mark">✓</div>
-          <div class="card-badge">عرض الخير</div>
-          <div class="card-price">230</div>
-          <div class="card-currency">ريال</div>
-          <div class="card-qty">🧊 ثلاجة كاملة</div>
-        </div>
-        <div class="price-card" onclick="selectCard(this,'fridge','ثلاجة الإحسان',260,'ثلاجة متوسطة')">
-          <div class="check-mark">✓</div>
-          <div class="card-badge">الإحسان</div>
-          <div class="card-price">260</div>
-          <div class="card-currency">ريال</div>
-          <div class="card-qty">🧊 ثلاجة متوسطة</div>
-        </div>
-        <div class="price-card" onclick="selectCard(this,'fridge','ثلاجة البر',300,'ثلاجة فاخرة')">
-          <div class="check-mark">✓</div>
-          <div class="card-badge">البر</div>
-          <div class="card-price">300</div>
-          <div class="card-currency">ريال</div>
-          <div class="card-qty">🧊 ثلاجة فاخرة</div>
-        </div>
-      </div>
+      <div class="cards-grid fridge-cards-grid gold-style" id="fridge-cards" role="radiogroup" aria-label="باقات الثلاجات"></div>
 
-      <div class="fridge-section-label partial">مساهمة جزئية في ثلاجة</div>
-      <div class="custom-single" id="fridge-custom-card">
-        <div class="check-mark">✓</div>
-        <div class="custom-single-row">
-          <input type="number" min="1" step="1" placeholder="أدخل المبلغ" id="fridge-custom-amount" oninput="updateFridgeCustom()">
-          <span class="currency-tag">ريال</span>
+      <div class="fridge-section-label">مساهمة جزئية في ثلاجة</div>
+      <div class="custom-box" id="fridge-custom-card">
+        <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+        <label class="custom-title" for="fridge-custom-amount"><svg><use href="#i-edit"/></svg>ساهم بأي مبلغ</label>
+        <div class="custom-input-row">
+          <input type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="أدخل المبلغ بالريال العُماني" id="fridge-custom-amount" oninput="onCustomInput('fridge')">
+          <span class="custom-currency">ر.ع</span>
         </div>
-        <div class="custom-single-hint">كل ريال يساهم في اكتمال ثلاجة وقف</div>
-        <div class="custom-single-result" id="fridge-custom-result"></div>
-        <button class="custom-single-confirm" onclick="selectFridgeCustom()">تأكيد المبلغ ✓</button>
-      </div>
-
-      <div class="pay-section" style="margin-top:6px">
-        <p class="pay-selection-info" id="fridge-info">اختر باقة ثلاجة أو حدد مبلغ مساهمتك</p>
-        <button class="pay-btn" id="fridge-pay-btn" onclick="openModal('fridge')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          ادفع الآن وقف الخير
-        </button>
+        <div class="custom-result" id="fridge-custom-result" aria-live="polite"></div>
+        <div class="custom-hint" id="fridge-custom-hint"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- QURAN SECTION -->
-<section class="section section-quran">
-  <div class="sec-header">
-    <span class="sec-tag gold">مشروع المصاحف</span>
-    <h2 class="sec-title">مشروع <span class="highlight-gold">نور عُمان</span></h2>
-    <p class="sec-desc">لتوزيع المصاحف في مساجد سلطنة عُمان</p>
-  </div>
+<!-- ═══════════ QURAN SECTION ═══════════ -->
+<section class="section section-quran" id="quran" data-project="quran">
+  <div class="wrap">
+    <div class="project-hero cream">
+      <span class="hero-tag"><svg class="ico"><use href="#i-sparkle"/></svg> مشروع المصاحف</span>
+      <h2 class="hero-title">مشروع نور عُمان</h2>
+      <p class="hero-desc">مصاحف شريفة <strong>بطباعة معتمدة</strong> توزَّع على مساجد سلطنة عُمان، مع ختم المصحف باسمك أو باسم من تحب</p>
+      <div class="services-row">
+        <div class="service-chip"><svg><use href="#i-book"/></svg>شراء المصاحف</div>
+        <div class="service-chip"><svg><use href="#i-pen"/></svg>ختم المصحف باسمك</div>
+        <div class="service-chip"><svg><use href="#i-mosque"/></svg>توزيع في مساجد عُمان</div>
+        <div class="service-chip"><svg><use href="#i-gift"/></svg>رسالة إهداء لمن تحب</div>
+      </div>
+    </div>
 
-  <div class="services-row">
-    <div class="service-chip"><span class="icon">📖</span>شراء المصاحف</div>
-    <div class="service-chip"><span class="icon">✒️</span>ختم المصحف باسمك</div>
-    <div class="service-chip"><span class="icon">🕌</span>توزيع في مساجد عمان</div>
-    <div class="service-chip"><span class="icon">💌</span>رسالة إهداء لمن تحب</div>
-  </div>
+    <div class="trust-card" id="quran-trust">
+      <div class="trust-progress" id="quran-progress" hidden>
+        <div class="trust-head"><span>تم توفير <strong id="quran-raised">0</strong> مصحف من هدف <span id="quran-target">5,000</span> مصحف</span><span class="trust-pct" id="quran-pct">0%</span></div>
+        <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="quran-bar"><div class="bar-fill" id="quran-fill"></div></div>
+      </div>
+      <div class="trust-goal" id="quran-goal">هدف المرحلة: <strong>5,000 مصحف</strong></div>
+      <div class="trust-badges">
+        <span><svg><use href="#i-badge"/></svg>طباعة معتمدة</span>
+        <span><svg><use href="#i-truck"/></svg>توصيل مباشر للمساجد</span>
+        <span><svg><use href="#i-camera"/></svg>توثيق بالصور</span>
+        <span><svg><use href="#i-bell"/></svg>إشعار فوري للمتبرع</span>
+      </div>
+    </div>
 
-  <p class="cards-label">اجعل لك أثرًا لا ينقطع</p>
-  <div class="cards-grid gold-style" id="quran-cards">
-    <div class="price-card" onclick="selectCard(this,'quran','سهم البر',3.2,'مصحف واحد')"><div class="check-mark">✓</div><div class="card-badge">سهم البر</div><div class="card-price">3.200</div><div class="card-currency">ريال عُماني</div><div class="card-qty">📖 مصحف واحد</div></div>
-    <div class="price-card" onclick="selectCard(this,'quran','سهم النور',15,'5 مصاحف')"><div class="check-mark">✓</div><div class="card-badge">سهم النور</div><div class="card-price">15</div><div class="card-currency">ريال عُماني</div><div class="card-qty">📖 5 مصاحف</div></div>
-    <div class="price-card" onclick="selectCard(this,'quran','سهم الأجر',30,'10 مصاحف')"><div class="check-mark">✓</div><div class="card-badge">سهم الأجر</div><div class="card-price">30</div><div class="card-currency">ريال عُماني</div><div class="card-qty">📖 10 مصاحف</div></div>
-    <div class="price-card" onclick="selectCard(this,'quran','سهم الصدقة الجارية',58,'20 مصحف')"><div class="check-mark">✓</div><div class="card-badge" style="font-size:9.5px">سهم الصدقة الجارية</div><div class="card-price">58</div><div class="card-currency">ريال عُماني</div><div class="card-qty">📖 20 مصحف</div></div>
-    <div class="price-card custom-card" id="quran-custom-card">
-      <div class="check-mark">✓</div>
-      <div class="card-badge">📖 مبلغ مخصص — حدد سهمك</div>
+    <h3 class="cards-label"><span>اجعل لك أثرًا لا ينقطع</span></h3>
+    <div class="cards-grid gold-style" id="quran-cards" role="radiogroup" aria-label="باقات المصاحف"></div>
+
+    <div class="custom-box" id="quran-custom-card">
+      <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+      <label class="custom-title" for="quran-custom-amount"><svg><use href="#i-edit"/></svg>تبرع بمبلغ مخصص</label>
       <div class="custom-input-row">
-        <input type="number" min="1" step="1" placeholder="أدخل المبلغ" id="quran-custom-amount" oninput="updateCustomQty('quran')">
-        <span class="custom-currency">ريال</span>
+        <input type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="أدخل المبلغ بالريال العُماني" id="quran-custom-amount" oninput="onCustomInput('quran')">
+        <span class="custom-currency">ر.ع</span>
       </div>
-      <div class="card-qty" id="quran-custom-qty">📖 كل ريال = ثلث مصحف (3 ريال = مصحف)</div>
-      <button class="custom-confirm-btn" onclick="selectCustomCard('quran')">تأكيد المبلغ ✓</button>
+      <div class="custom-result" id="quran-custom-result" aria-live="polite"></div>
+      <div class="custom-hint" id="quran-custom-hint"></div>
     </div>
-  </div>
-
-  <div class="pay-section">
-    <p class="pay-selection-info" id="quran-info">اختر الباقة المناسبة أعلاه</p>
-    <button class="pay-btn" id="quran-pay-btn" onclick="openModal('quran')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      ادفع الآن وتبرّع
-    </button>
   </div>
 </section>
 
+<!-- ═══════════ MECCA SECTION ═══════════ -->
+<section class="section section-mecca" id="mecca" data-project="mecca">
+  <div class="wrap">
+    <div class="mecca-hero">
+      <svg class="mecca-emblem" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10L54 20 32 30 10 20z" fill="#2b2b2b"/><path d="M10 20l22 10v28L10 48z" fill="#111"/><path d="M32 30l22-10v28L32 58z" fill="#1c1c1c"/><path d="M10 25.5l22 10v4.5l-22-10z" fill="#c9a84c"/><path d="M32 35.5l22-10V30l-22 10z" fill="#e0c06a"/><path d="M41 42.2l6-2.7v8.8l-6 2.7z" fill="#c9a84c"/><path d="M20 6l1 2.6 2.6 1-2.6 1L20 13l-1-2.4-2.6-1 2.6-1z M47 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#f0d080"/></svg>
+      <span class="hero-tag"><svg class="ico"><use href="#i-kaaba"/></svg> أجرٌ مضاعف في البلد الحرام</span>
+      <h2 class="hero-title">مشاريع مكة المكرمة</h2>
+      <p class="hero-desc">سُقيا المعتمرين وقاصدي بيت الله الحرام، وتوزيع المصاحف في مساجد مكة المكرمة والمشاعر المقدسة</p>
+      <div class="hadith">«خيرُ الصَّدقة سُقيا الماء.. ونور القرآن في أطهر البقاع»</div>
+    </div>
+
+    <div class="mecca-tabs" id="mecca-tabs" role="tablist" aria-label="تصفية مشاريع مكة">
+      <button type="button" class="mecca-tab on" role="tab" aria-selected="true" data-tab="all" onclick="setMeccaTab('all')"><svg><use href="#i-kaaba"/></svg>سُقيا ومصاحف مكة</button>
+      <button type="button" class="mecca-tab" role="tab" aria-selected="false" data-tab="water" onclick="setMeccaTab('water')"><svg><use href="#i-drop"/></svg>سُقيا مكة</button>
+      <button type="button" class="mecca-tab" role="tab" aria-selected="false" data-tab="quran" onclick="setMeccaTab('quran')"><svg><use href="#i-book"/></svg>مصاحف مكة</button>
+    </div>
+
+    <div class="mecca-block" id="mecca-water-block">
+      <h3 class="mecca-sub"><svg><use href="#i-drop"/></svg>مشروع سُقيا المعتمرين وزوار مكة المكرمة</h3>
+      <p class="mecca-sub-desc">توزيع كراتين مياه مبرّدة في طرق المعتمرين، وساحات الحرم، ومساجد مكة المكرمة</p>
+      <div class="trust-card flat">
+        <div class="trust-progress" id="mecca_water-progress" hidden>
+          <div class="trust-head"><span>تم توفير <strong id="mecca_water-raised">0</strong> كرتون من هدف <span id="mecca_water-target">25,000</span> كرتون</span><span class="trust-pct" id="mecca_water-pct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="mecca_water-bar"><div class="bar-fill" id="mecca_water-fill"></div></div>
+        </div>
+        <div class="trust-goal" id="mecca_water-goal"></div>
+      </div>
+      <div class="cards-grid mecca-grid" id="mecca_water-cards" role="radiogroup" aria-label="باقات سقيا مكة"></div>
+    </div>
+
+    <div class="mecca-block" id="mecca-quran-block">
+      <h3 class="mecca-sub gold"><svg><use href="#i-book"/></svg>مشروع توزيع المصاحف بمساجد مكة المكرمة</h3>
+      <p class="mecca-sub-desc">مصاحف <strong>مجمع الملك فهد لطباعة المصحف الشريف</strong> المعتمدة</p>
+      <div class="trust-card flat">
+        <div class="trust-progress" id="mecca_quran-progress" hidden>
+          <div class="trust-head"><span>تم توفير <strong id="mecca_quran-raised">0</strong> مصحف من هدف <span id="mecca_quran-target">6,000</span> مصحف</span><span class="trust-pct" id="mecca_quran-pct">0%</span></div>
+          <div class="bar" role="progressbar" aria-label="نسبة الإنجاز" aria-valuemin="0" aria-valuemax="100" id="mecca_quran-bar"><div class="bar-fill" id="mecca_quran-fill"></div></div>
+        </div>
+        <div class="trust-goal" id="mecca_quran-goal"></div>
+      </div>
+      <div class="cards-grid gold-style mecca-grid" id="mecca_quran-cards" role="radiogroup" aria-label="باقات مصاحف مكة"></div>
+    </div>
+
+    <div class="custom-box" id="mecca-custom-card">
+      <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+      <label class="custom-title" for="mecca-custom-amount"><svg><use href="#i-edit"/></svg>تبرع بمبلغ مخصص لمشاريع مكة</label>
+      <div class="target-row" id="mecca-target" role="radiogroup" aria-label="وجهة المبلغ المخصص">
+        <button type="button" class="target-chip on" data-proj="mecca_water" onclick="setMeccaCustomProj('mecca_water')"><svg><use href="#i-drop"/></svg>لسُقيا مكة</button>
+        <button type="button" class="target-chip" data-proj="mecca_quran" onclick="setMeccaCustomProj('mecca_quran')"><svg><use href="#i-book"/></svg>لمصاحف مكة</button>
+      </div>
+      <div class="custom-input-row">
+        <input type="number" inputmode="decimal" min="1" max="10000" step="any" placeholder="أدخل المبلغ بالريال العُماني" id="mecca-custom-amount" oninput="onCustomInput('mecca')">
+        <span class="custom-currency">ر.ع</span>
+      </div>
+      <div class="custom-result" id="mecca-custom-result" aria-live="polite"></div>
+      <div class="custom-hint" id="mecca-custom-hint"></div>
+    </div>
+
+    <div class="mecca-trust">
+      <div><svg><use href="#i-camera"/></svg>توثيق فوري بالصور والفيديو لعمليات التوزيع الميداني للمتبرعين عبر واتساب</div>
+      <div><svg><use href="#i-team"/></svg>يتم التوزيع عبر فرق ميدانية مصرّحة في مكة المكرمة</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
 <footer class="footer">
   <div class="footer-contact">
-    <a href="https://wa.me/96895777545" target="_blank">📱 95777545</a>
-    <a href="https://instagram.com/lulu_alrutub_" target="_blank">📷 lulu_alrutub_</a>
+    <a href="https://wa.me/96895777545" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>95777545</a>
+    <a href="https://instagram.com/lulu_alrutub_" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>lulu_alrutub_</a>
   </div>
+  <nav class="footer-legal" aria-label="روابط قانونية">
+    <a href="privacy.html" onclick="return openPolicy(event,'privacy.html')">سياسة الخصوصية وحماية البيانات</a>
+    <a href="terms.html" onclick="return openPolicy(event,'terms.html')">الشروط والأحكام وسياسة التبرع</a>
+  </nav>
   <div class="footer-sep"></div>
   <p class="footer-copy">© 2026 اللؤلؤ الرطب للأعمال — جميع الحقوق محفوظة</p>
 </footer>
 
-<!-- PAYMENT MODAL -->
-<div class="modal-overlay" id="payModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-header">
-      <div class="modal-icon" id="modal-icon">💳</div>
-      <div class="modal-title" id="modal-title">تأكيد التبرع</div>
-      <div class="modal-subtitle">أدخل بياناتك لإتمام عملية الدفع</div>
+<!-- ═══════════ STICKY PAY BAR ═══════════ -->
+<div class="paybar" id="paybar">
+  <div class="paybar-inner">
+    <button class="paybar-btn" id="paybar-btn" type="button" onclick="onPaybarClick()">
+      <svg><use href="#i-sparkle"/></svg><span id="paybar-text">تصدّق الآن</span>
+    </button>
+    <div class="pay-logos" aria-label="وسائل الدفع المتاحة">
+      <span class="pay-logo" title="بطاقة الخصم"><svg viewBox="0 0 24 24" style="color:var(--mid-blue)"><use href="#i-card"/></svg>بطاقة الخصم</span>
+      <span class="pay-logo visa" title="Visa">VISA</span>
+      <span class="pay-logo" title="Mastercard"><svg viewBox="0 0 38 24"><circle cx="14" cy="12" r="9" fill="#eb001b"/><circle cx="24" cy="12" r="9" fill="#f79e1b"/><path d="M19 4.5a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#ff5f00"/></svg></span>
+      <span class="pay-logo apple" title="Apple Pay"><svg viewBox="0 0 24 24"><use href="#i-apple"/></svg>Pay</span>
     </div>
+    <div class="pay-note"><svg><use href="#i-lock"/></svg>بوابة دفع آمنة 100% • تصريح معتمد</div>
+  </div>
+</div>
+
+<!-- ═══════════ PAYMENT MODAL ═══════════ -->
+<div class="modal-overlay" id="payModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="modal-close" type="button" onclick="closeModal()" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+    <div class="modal-header">
+      <div class="modal-icon" id="modal-icon"><svg><use href="#i-book"/></svg></div>
+      <div class="modal-title" id="modal-title">تأكيد التبرع</div>
+      <div class="modal-subtitle">خطوة أخيرة لإتمام مساهمتك المباركة</div>
+    </div>
+
     <div class="modal-summary">
       <div class="modal-summary-row"><span>المشروع</span><strong id="s-project">—</strong></div>
       <div class="modal-summary-row"><span>الباقة</span><strong id="s-package">—</strong></div>
       <div class="modal-summary-row"><span>الكمية</span><strong id="s-qty">—</strong></div>
-      <div class="modal-summary-row total"><span>المبلغ</span><strong id="s-amount">— ريال</strong></div>
+      <div class="modal-summary-row"><span></span><button type="button" class="m-change-btn" id="m-change-btn" onclick="toggleModalPkgs()" aria-expanded="false">تغيير الباقة</button></div>
+      <div class="m-pkgs" id="m-pkgs" hidden></div>
+      <div class="modal-total"><span>المبلغ الإجمالي</span><strong id="s-amount">—</strong></div>
     </div>
+
     <div class="form-group">
-      <label for="donor-name">الاسم الكريم *</label>
-      <input type="text" id="donor-name" placeholder="أدخل اسمك الكريم" required>
-    </div>
-    <div class="form-group">
-      <label for="donor-phone">رقم الهاتف *</label>
-      <input type="tel" id="donor-phone" placeholder="مثال: 95777545" required>
-    </div>
-    <div class="univ-question">
-      <label><span>سؤال</span>هل أنت طالب في جامعة التقنية؟</label>
-      <div class="yn-row">
-        <button type="button" class="yn-btn" id="yn-yes" onclick="selectYN('yes')">✅ نعم</button>
-        <button type="button" class="yn-btn" id="yn-no" onclick="selectYN('no')">❌ لا</button>
+      <div class="label-row">
+        <label for="donor-name" id="donor-name-label">الاسم</label>
+        <button type="button" class="anon-btn" id="anon-btn" onclick="toggleAnon()" aria-pressed="false"><svg><use href="#i-sparkle"/></svg>فاعل خير</button>
       </div>
+      <input type="text" id="donor-name" autocomplete="name" placeholder="أدخل الاسم (أو اختر فاعل خير)" oninput="updateConsentVisibility()">
+      <div class="form-hint" id="donor-name-hint"></div>
     </div>
-    <button class="form-submit" id="confirm-btn" onclick="confirmPayment()">المتابعة إلى الدفع 🔒</button>
-    <p class="form-note">بياناتك آمنة ومحمية • سيتم توثيق مساهمتك الكريمة</p>
+
+    <div class="form-group">
+      <label for="donor-phone">رقم الهاتف <span class="opt">(اختياري)</span></label>
+      <div class="phone-row">
+        <span class="cc">+968</span>
+        <input type="tel" id="donor-phone" inputmode="numeric" autocomplete="tel-national" placeholder="9XXXXXXX" maxlength="12" oninput="updateConsentVisibility()">
+      </div>
+      <div class="form-hint">لإرسال صورة توثيق التوزيع إليك عبر واتساب فقط</div>
+    </div>
+
+    <div class="univ-question" role="radiogroup" aria-labelledby="univ-q">
+      <div class="q" id="univ-q">هل أنت طالب / موظف في جامعة التقنية والعلوم التطبيقية؟</div>
+      <div class="yn-row">
+        <button type="button" class="yn-btn" id="yn-yes" role="radio" aria-checked="false" onclick="selectYN('yes')"><span class="radio"></span>نعم، طالب / موظف</button>
+        <button type="button" class="yn-btn" id="yn-no" role="radio" aria-checked="false" onclick="selectYN('no')"><span class="radio"></span>لا، مساهمة عامة</button>
+      </div>
+      <div class="form-hint">يُسهم هذا في إحصائيات مبادرة الجامعة المجتمعية</div>
+    </div>
+
+    <label class="consent" id="consent-box">
+      <input type="checkbox" id="consent-check" onchange="clearFormError()">
+      <span>أوافق على حفظ بياناتي واستخدامها لتوثيق التبرع والتواصل معي، وفقاً لـ <button type="button" class="link-btn" onclick="openPolicy(event,'privacy.html')">سياسة الخصوصية</button></span>
+    </label>
+
+    <p class="form-error" id="form-error" role="alert"></p>
+
+    <button class="form-submit" id="confirm-btn" type="button" onclick="confirmPayment()"></button>
+    <p class="form-note">بياناتك محمية • سيتم إرسال إيصال وتوثيق لمساهمتك</p>
+    <div class="pay-logos" aria-hidden="true">
+      <span class="pay-logo"><svg viewBox="0 0 24 24" style="color:var(--mid-blue)"><use href="#i-card"/></svg>بطاقة الخصم</span>
+      <span class="pay-logo visa">VISA</span>
+      <span class="pay-logo"><svg viewBox="0 0 38 24"><circle cx="14" cy="12" r="9" fill="#eb001b"/><circle cx="24" cy="12" r="9" fill="#f79e1b"/><path d="M19 4.5a9 9 0 0 1 0 15 9 9 0 0 1 0-15z" fill="#ff5f00"/></svg></span>
+      <span class="pay-logo apple"><svg viewBox="0 0 24 24"><use href="#i-apple"/></svg>Pay</span>
+    </div>
   </div>
 </div>
 
-<!-- CELEBRATION OVERLAY for full fridge donations -->
+<!-- ═══════════ POLICY MODAL (خفيفة — لا تغادر صفحة الدفع) ═══════════ -->
+<div class="modal-overlay policy-modal" id="policyModal" role="dialog" aria-modal="true" aria-label="سياسة" style="z-index:3000">
+  <div class="modal">
+    <button class="modal-close" type="button" onclick="closePolicy()" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+    <div class="policy-body" id="policy-body"><div class="policy-loading">جاري التحميل...</div></div>
+  </div>
+</div>
+
+<!-- ═══════════ CELEBRATION OVERLAY (full fridge) ═══════════ -->
 <div class="celebration-overlay" id="celebrationOverlay">
   <div class="celebration-card">
     <div class="celebration-trophy">🎉</div>
@@ -505,7 +712,6 @@
       تبارك الله! تبرعتَ بـ <strong id="celeb-fridge-type">ثلاجة وقف كاملة</strong><br>
       صدقة جارية يجري أجرها عليك ما بقيت تسقي القاصدين 🤲
     </p>
-
     <div class="gift-section">
       <div class="gift-title">🎁 شارك الأجر مع من تحب</div>
       <div class="gift-subtitle">أهدِ هذا التبرع إلى 4 أشخاص (اختياري) — ستصلهم رسالة مميزة</div>
@@ -516,17 +722,15 @@
         <div class="gift-row"><span class="num-label">٤</span><input type="tel" id="gift-4" placeholder="رقم الهاتف"></div>
       </div>
       <div class="gift-buttons">
-        <button class="gift-send-btn" onclick="sendGifts()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zm-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898 1.865 1.869 2.893 4.352 2.892 6.993-.003 5.45-4.437 9.885-9.885 9.885zM20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.142 1.595 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.447h.005c6.581 0 11.946-5.335 11.949-11.893a11.821 11.821 0 00-3.479-8.413z"/></svg>
-          إرسال عبر واتساب
-        </button>
+        <button class="gift-send-btn" onclick="sendGifts()"><svg width="16" height="16"><use href="#i-wa"/></svg>إرسال عبر واتساب</button>
         <button class="gift-skip-btn" onclick="closeCelebration()">تخطّي</button>
       </div>
     </div>
-
     <button class="celebration-close" onclick="closeCelebration()">إغلاق</button>
   </div>
 </div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ════════════════════════════════════════════════════════════════
@@ -535,274 +739,618 @@
 const AMWAL = {
   MID       : 121966,
   TID       : 530669,
-  SecretKey : 'REMOVED_SECRET_KEY',
+  // المفتاح السري لم يعد في الصفحة: التوقيع (SecureHash) يُحسب في Google Apps Script
+  // عبر GOOGLE_SCRIPT_URL?action=sign — انظر apps-script/amwal-sign.gs
   CurrencyId: 512,    // OMR
   LanguageId: 'en'
 };
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyYIXQAd8ZyaLsFFVq3J7BP4fkLUS29lANASbBBahLbMmGqWVDQKQq7YvUXlLA2ZbPcwA/exec';
 
 // ════════════════════════════════════════════════════════════════
+// إعدادات المشاريع — مصدر واحد للأسعار والكميات
+// الكمية = floor(المبلغ ÷ سعر الوحدة) لكل الباقات والمبلغ المخصص
+// ════════════════════════════════════════════════════════════════
+const PROJECTS = {
+  water: {
+    kind: 'water', section: 'water', logName: 'سُقيا الماء', customBadge: 'سهم مخصص (سقيا)',
+    project : 'سُقيا الماء',
+    title   : 'تأكيد التبرع — سُقيا الماء',
+    icon    : 'i-drop',
+    unitPrice: 0.700,                       // سعر الكرتون (40 عبوة × 200 مل)
+    unitHint : 'كل 0.700 ر.ع يوفّر كرتون ماء كامل (40 عبوة × 200 مل)',
+    nameLabel: 'الاسم (للتوثيق أو الإهداء)',
+    nameHint : 'يُذكر في رسالة التوثيق أو الإهداء — يمكنك اختيار «فاعل خير»',
+    defaultIdx: 1,
+    packages: [
+      { name:'سهم البئر',  amount:5 },
+      { name:'سهم الريان', amount:10, tag:'الأكثر مساهمة' },
+      { name:'سهم الغيث',  amount:15 },
+      { name:'سهم النهر',  amount:20 }
+    ]
+  },
+  quran: {
+    kind: 'quran', section: 'quran', logName: 'نور عُمان', customBadge: 'سهم مخصص (مصاحف)',
+    project : 'نور عُمان لتوزيع المصاحف',
+    title   : 'تأكيد التبرع — نور عُمان',
+    icon    : 'i-book',
+    unitPrice: 3.200,                       // سعر المصحف الواحد (للمبلغ المخصص)
+    unitHint : 'كل 3.200 ر.ع = مصحف شريف كامل (باسمك أو إهداء)',
+    nameLabel: 'الاسم المطلوب على المصحف / الإهداء',
+    nameHint : 'يُطبع على المصحف أو يُذكر في الإهداء — أو اختر «فاعل خير»',
+    defaultIdx: 1,
+    packages: [
+      // units: عدد المصاحف الثابت لكل باقة (الباقات الأكبر فيها سعر مخفّض)
+      { name:'سهم البر',            amount:3.2, units:1 },
+      { name:'سهم النور',           amount:15,  units:5,  tag:'الأكثر طلباً' },
+      { name:'سهم الأجر',           amount:30,  units:10 },
+      { name:'سهم الصدقة الجارية',  amount:58,  units:20 }
+    ]
+  },
+  fridge: {
+    kind: 'fridge', section: 'fridge', logName: 'وقف الثلاجات', customBadge: 'مساهمة جزئية',
+    project : 'وقف الثلاجات',
+    title   : 'تأكيد التبرع — وقف الثلاجات',
+    icon    : 'i-fridge',
+    unitPrice: 230,                         // قيمة ثلاجة كاملة (للمساهمة الجزئية)
+    unitHint : 'كل ريال يساهم في اكتمال ثلاجة وقف (قيمة الثلاجة 230 ر.ع)',
+    nameLabel: 'الاسم (للتوثيق أو الإهداء)',
+    nameHint : 'يُذكر في رسالة التوثيق أو الإهداء — يمكنك اختيار «فاعل خير»',
+    defaultIdx: null,
+    packages: [
+      { name:'ثلاجة عرض الخير', short:'عرض الخير', amount:230, qty:'ثلاجة + 20 كرتون ماء', cardQty:'ثلاجة كاملة' },
+      { name:'ثلاجة الإحسان',   short:'الإحسان',   amount:260, qty:'ثلاجة متوسطة', cardQty:'ثلاجة متوسطة' },
+      { name:'ثلاجة البر',      short:'البر',      amount:300, qty:'ثلاجة فاخرة',  cardQty:'ثلاجة فاخرة' }
+    ]
+  },
+  mecca_water: {
+    kind: 'water', section: 'mecca', logName: 'سقيا مكة المكرمة', customBadge: 'سهم مخصص (سقيا مكة)',
+    project : 'سُقيا المعتمرين وزوار مكة المكرمة',
+    title   : 'تأكيد التبرع — سُقيا مكة المكرمة',
+    icon    : 'i-drop',
+    unitPrice: 0.700,
+    unitHint : 'كل 0.700 ر.ع = كرتون ماء',
+    nameLabel: 'الاسم (للتوثيق أو الإهداء)',
+    nameHint : 'يُذكر في رسالة التوثيق أو الإهداء — يمكنك اختيار «فاعل خير»',
+    defaultIdx: 1,
+    packages: [
+      { name:'سهم السُّقيا الأساسي', amount:5 },
+      { name:'سهم الريان المكي',     amount:10, tag:'الأكثر تبرعاً' }
+    ]
+  },
+  mecca_quran: {
+    kind: 'quran', section: 'mecca', logName: 'مصاحف مكة المكرمة', customBadge: 'سهم مخصص (مصاحف مكة)',
+    project : 'توزيع المصاحف بمساجد مكة المكرمة',
+    title   : 'تأكيد التبرع — مصاحف مكة المكرمة',
+    icon    : 'i-book',
+    unitPrice: 3.000,
+    unitHint : 'كل 3 ر.ع = مصحف شريف في مكة',
+    nameLabel: 'الاسم المطلوب على المصحف / الإهداء',
+    nameHint : 'يُذكر في الإهداء والتوثيق — أو اختر «فاعل خير»',
+    defaultIdx: 0,
+    packages: [
+      { name:'سهم المصحف المكي',   amount:15, units:5 },
+      { name:'سهم الصدقة الجارية', amount:30, units:10 }
+    ]
+  }
+};
+
+// كل قسم في الصفحة وما يحتويه من مشاريع
+const SECTION_PROJECTS = { water:['water'], fridge:['fridge'], quran:['quran'], mecca:['mecca_water','mecca_quran'] };
+const SECTIONS = ['water','fridge','quran','mecca'];
+const SECTION_HINTS = { mecca: 'كل 0.700 ر.ع = كرتون ماء | كل 3 ر.ع = مصحف شريف في مكة' };
+
+// أهداف شريط الإنجاز — تُقرأ القيم الفعلية من Google Sheets
+// (waterRaised / waterTarget / quranRaised / quranTarget). إن لم تتوفر يُعرض الهدف فقط.
+// raised: قيمة افتراضية تُعرض إلى أن تتوفر أرقام من الجدول
+const PROGRESS = {
+  water: { target: 20000, unit: 'كرتون ماء' },
+  quran: { target: 5000,  unit: 'مصحف' },
+  mecca_water: { target: 25000, raised: 18400, unit: 'كرتون ماء' },
+  mecca_quran: { target: 6000,  raised: 4210,  unit: 'مصحف' }
+};
+
+const MAX_AMOUNT = 10000;
+
+// ════════════════════════════════════════════════════════════════
 // Helpers
 // ════════════════════════════════════════════════════════════════
-let selection = { section:null, badge:null, amount:0, qty:null };
-let univAns   = null;
+const $ = id => document.getElementById(id);
+const fmtAmount = a => Number.isInteger(+a) ? String(+a) : (+a).toFixed(3);
+const fmtInt = n => Number(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function selectYN(a) {
-  univAns = a;
-  document.getElementById('yn-yes').className = 'yn-btn' + (a==='yes' ? ' yn-selected-yes':'');
-  document.getElementById('yn-no').className  = 'yn-btn' + (a==='no'  ? ' yn-selected-no' :'');
+function unitsFor(proj, amount) {
+  return Math.floor(amount / PROJECTS[proj].unitPrice + 1e-6);
 }
 
-function selectCard(card, section, badge, amount, qty) {
-  document.getElementById(section+'-cards').querySelectorAll('.price-card').forEach(c=>c.classList.remove('selected'));
-  card.classList.add('selected');
-  selection = { section, badge, amount, qty };
-  document.getElementById(section+'-info').innerHTML = '✅ اخترت <strong>'+badge+'</strong> — '+amount+' ريال | '+qty;
-  document.getElementById(section+'-info').style.color = '#2d5a20';
-  document.getElementById(section+'-pay-btn').classList.add('active');
+// صيغ العدد بالعربية
+function waterQty(n, withNoun) {
+  const noun = withNoun ? ' ماء' : '';
+  if (n === 1) return 'كرتون' + noun + ' واحد';
+  if (n === 2) return 'كرتونان' + (withNoun ? ' من الماء' : '');
+  if (n >= 3 && n <= 10) return n + ' كراتين' + noun;
+  return fmtInt(n) + ' كرتون' + noun;
+}
+function quranQty(n) {
+  if (n === 1) return 'مصحف واحد';
+  if (n === 2) return 'مصحفان';
+  if (n >= 3 && n <= 10) return n + ' مصاحف';
+  return fmtInt(n) + ' مصحفاً';
 }
 
-// ─── المبلغ المخصص ───
-function formatWaterQty(amount) {
-  const n = Math.floor(amount);
-  if (n === 1) return 'كرتون ماء واحد';
-  if (n === 2) return 'كرتونان من الماء';
-  return n + ' كراتين ماء';
-}
-
-function formatQuranQty(amount) {
-  // 1 ريال = ثلث مصحف، فعدد الأثلاث = المبلغ
-  const thirds = Math.floor(amount);
-  const full   = Math.floor(thirds / 3);
-  const rem    = thirds - (full * 3);
-
-  if (full === 0) {
-    if (rem === 1) return 'ثلث مصحف';
-    if (rem === 2) return 'ثلثا مصحف';
-    return '';
+// يعيد {long, short} لوصف الكمية
+function describeQty(proj, amount, pkg) {
+  const kind = PROJECTS[proj].kind;
+  if (kind === 'fridge') {
+    if (pkg) return { long: pkg.qty, short: pkg.cardQty };
+    const pct = (amount / PROJECTS.fridge.unitPrice * 100);
+    const p = pct >= 100 ? '100' : pct.toFixed(1);
+    return { long: 'مساهمة ' + p + '% من ثلاجة', short: p + '% من ثلاجة' };
   }
-  if (rem === 0) {
-    if (full === 1) return 'مصحف واحد';
-    if (full === 2) return 'مصحفان';
-    return full + ' مصاحف';
+  const n = (pkg && pkg.units) ? pkg.units : unitsFor(proj, amount);
+  if (n === 0) {
+    const t = kind === 'water' ? 'مساهمة في كرتون ماء' : 'مساهمة في مصحف';
+    return { long: t, short: 'مساهمة جزئية' };
   }
-  // مع باقي
-  let txt;
-  if (full === 1) txt = 'مصحف';
-  else if (full === 2) txt = 'مصحفان';
-  else txt = full + ' مصاحف';
-  if (rem === 1) txt += ' وثلث';
-  if (rem === 2) txt += ' وثلثان';
-  return txt;
+  if (kind === 'water') return { long: waterQty(n, true), short: waterQty(n, false) };
+  return { long: quranQty(n), short: quranQty(n) };
 }
 
-function updateCustomQty(section) {
-  const inp = document.getElementById(section+'-custom-amount');
-  const qtyEl = document.getElementById(section+'-custom-qty');
-  const v = parseFloat(inp.value);
-  const icon = section === 'water' ? '💧' : '📖';
-  if (!v || v < 1) {
-    qtyEl.innerHTML = section === 'water'
-      ? '💧 كل ريال = كرتون ماء واحد'
-      : '📖 كل ريال = ثلث مصحف (3 ريال = مصحف)';
+// ════════════════════════════════════════════════════════════════
+// State
+// ════════════════════════════════════════════════════════════════
+const selections = { water:null, quran:null, fridge:null, mecca:null };
+const customProj = { water:'water', quran:'quran', fridge:'fridge', mecca:'mecca_water' };
+let meccaTab = 'all';
+let activeSection = 'water';
+let modalSection  = null;
+let univAns = null;
+let isAnon  = false;
+
+function makeSelection(proj, idx) {
+  const pkg = PROJECTS[proj].packages[idx];
+  const q = describeQty(proj, pkg.amount, pkg);
+  return { section: PROJECTS[proj].section, proj, idx, custom:false, badge: pkg.name, amount: pkg.amount, qty: q.long, qtyShort: q.short };
+}
+
+// الاختيار الافتراضي لكل قسم (لمكة يتبع التبويب الظاهر)
+function defaultSelection(section) {
+  let proj = section;
+  if (section === 'mecca') proj = meccaTab === 'quran' ? 'mecca_quran' : 'mecca_water';
+  const d = PROJECTS[proj].defaultIdx;
+  return d === null ? null : makeSelection(proj, d);
+}
+
+// ════════════════════════════════════════════════════════════════
+// Render package cards
+// ════════════════════════════════════════════════════════════════
+function renderCards(proj) {
+  const cfg = PROJECTS[proj];
+  const grid = $(proj + '-cards');
+  const icon = cfg.icon;
+  grid.innerHTML = cfg.packages.map((p, i) => {
+    const q = describeQty(proj, p.amount, p);
+    const label = cfg.kind === 'water' ? q.long : q.short;
+    return `<div class="price-card${p.tag ? ' featured' : ''}" role="radio" tabindex="0" aria-checked="false" data-idx="${i}"
+              onclick="selectPackage('${proj}',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPackage('${proj}',${i})}">
+        ${p.tag ? `<span class="feature-tag">★ ${p.tag}</span>` : ''}
+        <div class="check-mark"><svg><use href="#i-check"/></svg></div>
+        <div class="card-name">${p.short || p.name}</div>
+        <div class="card-price">${fmtAmount(p.amount)}<small>ر.ع</small></div>
+        <div class="card-qty"><svg><use href="#${icon}"/></svg>${label}</div>
+      </div>`;
+  }).join('');
+}
+
+function paintSelection(section) {
+  const s = selections[section];
+  SECTION_PROJECTS[section].forEach(proj => {
+    $(proj + '-cards').querySelectorAll('.price-card').forEach(c => {
+      const on = !!s && !s.custom && s.proj === proj && +c.dataset.idx === s.idx;
+      c.classList.toggle('selected', on);
+      c.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  });
+  $(section + '-custom-card').classList.toggle('selected', !!s && s.custom);
+}
+
+function selectPackage(proj, idx) {
+  const section = PROJECTS[proj].section;
+  selections[section] = makeSelection(proj, idx);
+  $(section + '-custom-amount').value = '';
+  $(section + '-custom-result').innerHTML = '';
+  activeSection = section;
+  paintSelection(section);
+  updatePaybar();
+}
+
+// ─── المبلغ المخصص: حساب فوري بدون زر تأكيد ───
+function onCustomInput(section) {
+  const inp = $(section + '-custom-amount');
+  const out = $(section + '-custom-result');
+  const raw = inp.value.trim();
+  const v = parseFloat(raw);
+  activeSection = section;
+
+  const proj = customProj[section];
+
+  if (raw === '' || isNaN(v)) {
+    out.innerHTML = '';
+    // ارجع للباقة الافتراضية (أو لا شيء للثلاجات)
+    selections[section] = defaultSelection(section);
+    paintSelection(section); updatePaybar();
     return;
   }
-  const qty = section === 'water' ? formatWaterQty(v) : formatQuranQty(v);
-  qtyEl.innerHTML = icon + ' ما يعادل: <strong>' + qty + '</strong>';
+  if (v < 1 || v > MAX_AMOUNT) {
+    out.innerHTML = '<span class="err">' + (v < 1 ? 'أقل مبلغ للتبرع 1 ر.ع' : 'يرجى إدخال مبلغ أقل من 10,000 ر.ع') + '</span>';
+    selections[section] = null;
+    paintSelection(section); updatePaybar();
+    return;
+  }
+  const amount = Math.round(v * 1000) / 1000;
+  const q = describeQty(proj, amount);
+  const badge = PROJECTS[proj].customBadge;
+  selections[section] = { section, proj, idx:null, custom:true, badge, amount, qty:q.long, qtyShort:q.short };
+  out.innerHTML = 'ما يعادل: ' + esc(q.long);
+  paintSelection(section);
+  updatePaybar();
 }
 
-function selectCustomCard(section) {
-  const inp = document.getElementById(section+'-custom-amount');
-  const v = parseFloat(inp.value);
-  if (!v || v < 1) { alert('يرجى إدخال مبلغ صحيح (1 ريال أو أكثر)'); inp.focus(); return; }
-  if (v > 10000)   { alert('المبلغ كبير جداً، يرجى إدخال مبلغ أقل من 10000 ريال'); inp.focus(); return; }
-
-  const qty   = section === 'water' ? formatWaterQty(v) : formatQuranQty(v);
-  const badge = section === 'water' ? 'سهم مخصص (سقيا)' : 'سهم مخصص (مصاحف)';
-  const card  = document.getElementById(section+'-custom-card');
-
-  document.getElementById(section+'-cards').querySelectorAll('.price-card').forEach(c=>c.classList.remove('selected'));
-  card.classList.add('selected');
-  selection = { section, badge, amount: v, qty };
-  document.getElementById(section+'-info').innerHTML = '✅ اخترت <strong>'+badge+'</strong> — '+v+' ريال | '+qty;
-  document.getElementById(section+'-info').style.color = '#2d5a20';
-  document.getElementById(section+'-pay-btn').classList.add('active');
+// ─── مكة: التبويب ووجهة المبلغ المخصص ───
+function setMeccaCustomProj(proj) {
+  customProj.mecca = proj;
+  document.querySelectorAll('#mecca-target .target-chip').forEach(b => b.classList.toggle('on', b.dataset.proj === proj));
+  if ($('mecca-custom-amount').value.trim() !== '') onCustomInput('mecca');
 }
 
+function setMeccaTab(tab) {
+  meccaTab = tab;
+  document.querySelectorAll('#mecca-tabs .mecca-tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  $('mecca-water-block').hidden = tab === 'quran';
+  $('mecca-quran-block').hidden = tab === 'water';
+  $('mecca-target').hidden = tab !== 'all';
+  if (tab !== 'all') setMeccaCustomProj(tab === 'water' ? 'mecca_water' : 'mecca_quran');
+  // إن كانت الباقة المختارة مخفية، اختر الافتراضي للتبويب الظاهر
+  const s = selections.mecca;
+  const visible = tab === 'all' ? null : (tab === 'water' ? 'mecca_water' : 'mecca_quran');
+  if (!s || (visible && !s.custom && s.proj !== visible)) selections.mecca = defaultSelection('mecca');
+  activeSection = 'mecca';
+  paintSelection('mecca');
+  updatePaybar();
+}
+
+// ════════════════════════════════════════════════════════════════
+// Sticky pay bar
+// ════════════════════════════════════════════════════════════════
+function updatePaybar() {
+  const s = selections[activeSection];
+  const t = $('paybar-text');
+  if (s) {
+    t.innerHTML = 'تصدّق الآن <span class="dot">•</span> ' + fmtAmount(s.amount) + ' ر.ع (' + esc(s.qtyShort) + ')';
+  } else {
+    t.textContent = activeSection === 'fridge' ? 'اختر باقة الثلاجة أو أدخل مبلغاً'
+                  : activeSection === 'mecca' ? 'تصدّق الآن • لمشاريع مكة المكرمة'
+                  : 'اختر باقة أو أدخل مبلغاً';
+  }
+}
+
+function onPaybarClick() {
+  if (selections[activeSection]) return openModal(activeSection);
+  const target = activeSection === 'mecca' ? $('mecca-tabs') : $(activeSection + '-cards');
+  target.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+// القسم الظاهر حالياً يحدد ما يعرضه الشريط
+function detectActiveSection() {
+  const probe = window.innerHeight * 0.45;
+  for (const id of SECTIONS) {
+    const r = $(id).getBoundingClientRect();
+    if (r.top <= probe && r.bottom > probe) {
+      if (activeSection !== id) { activeSection = id; updatePaybar(); }
+      return;
+    }
+  }
+}
+let _scrollTick = false;
+window.addEventListener('scroll', () => {
+  if (_scrollTick) return;
+  _scrollTick = true;
+  requestAnimationFrame(() => { detectActiveSection(); _scrollTick = false; });
+}, { passive:true });
+
+// ════════════════════════════════════════════════════════════════
+// Progress (trust card)
+// ════════════════════════════════════════════════════════════════
+function updateTrustProgress(section, raised, target) {
+  const cfg = PROGRESS[section];
+  target = target || cfg.target;
+  if ((raised == null || isNaN(raised)) && cfg.raised != null) raised = cfg.raised;
+  $(section + '-goal').innerHTML = 'هدف المرحلة: <strong>' + fmtInt(target) + ' ' + cfg.unit + '</strong>';
+  if (raised == null || isNaN(raised)) { $(section + '-progress').hidden = true; $(section + '-goal').hidden = false; return; }
+  const pct = Math.max(0, Math.min(100, raised / target * 100));
+  $(section + '-raised').textContent = fmtInt(Math.round(raised));
+  $(section + '-target').textContent = fmtInt(target);
+  $(section + '-pct').textContent = Math.floor(pct) + '%';
+  $(section + '-bar').setAttribute('aria-valuenow', Math.round(pct));
+  $(section + '-progress').hidden = false;
+  $(section + '-goal').hidden = true;
+  requestAnimationFrame(() => { $(section + '-fill').style.width = pct + '%'; });
+}
+
+// ════════════════════════════════════════════════════════════════
+// Payment modal
+// ════════════════════════════════════════════════════════════════
 function openModal(section) {
-  if (!selection.section || selection.section !== section) return;
-  const cfg = {
-    water:  { icon:'💧', title:'تأكيد التبرع — سُقيا الماء',  project:'سُقيا الماء' },
-    quran:  { icon:'📖', title:'تأكيد التبرع — نور عُمان',        project:'نور عُمان لتوزيع المصاحف' },
-    fridge: { icon:'🧊', title:'تأكيد التبرع — وقف الثلاجات',     project:'وقف الثلاجات' }
-  }[section];
-  document.getElementById('modal-icon').textContent  = cfg.icon;
-  document.getElementById('modal-title').textContent = cfg.title;
-  document.getElementById('s-project').textContent   = cfg.project;
-  document.getElementById('s-package').textContent   = selection.badge;
-  document.getElementById('s-qty').textContent       = selection.qty;
-  document.getElementById('s-amount').textContent    = selection.amount + ' ريال عُماني';
-  document.getElementById('donor-name').value  = '';
-  document.getElementById('donor-phone').value = '';
+  const s = selections[section];
+  if (!s) return;
+  modalSection = section;
+  const cfg = PROJECTS[s.proj];
+  $('modal-icon').innerHTML  = '<svg><use href="#' + cfg.icon + '"/></svg>';
+  $('modal-title').textContent = cfg.title;
+  $('s-project').textContent   = cfg.project;
+  $('donor-name-label').textContent = cfg.nameLabel;
+  $('donor-name-hint').textContent  = cfg.nameHint;
+
+  // reset form
+  setAnon(false);
+  $('donor-name').value  = '';
+  $('donor-phone').value = '';
+  $('consent-check').checked = false;
   univAns = null;
-  document.getElementById('yn-yes').className = 'yn-btn';
-  document.getElementById('yn-no').className  = 'yn-btn';
-  document.getElementById('confirm-btn').disabled    = false;
-  document.getElementById('confirm-btn').textContent = 'المتابعة إلى الدفع 🔒';
-  document.getElementById('payModal').classList.add('open');
+  ['yes','no'].forEach(k => { $('yn-'+k).classList.remove('on'); $('yn-'+k).setAttribute('aria-checked','false'); });
+  $('m-pkgs').hidden = true;
+  $('m-change-btn').setAttribute('aria-expanded','false');
+  clearFormError();
+  resetConfirmBtn();
+
+  renderModalSummary();
+  updateConsentVisibility();
+  $('payModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
+function renderModalSummary() {
+  const s = selections[modalSection];
+  $('s-package').textContent = s.badge;
+  $('s-qty').textContent     = s.qty;
+  $('s-amount').innerHTML    = fmtAmount(s.amount) + '<small>ر.ع</small>';
+  // قائمة الباقات داخل النافذة
+  const cfg = PROJECTS[s.proj];
+  let html = cfg.packages.map((p, i) =>
+    `<button type="button" class="m-pkg${!s.custom && s.idx === i ? ' on' : ''}" onclick="changeModalPkg(${i})"><b>${fmtAmount(p.amount)} ر.ع</b>${p.short || p.name}</button>`
+  ).join('');
+  if (s.custom) html += `<button type="button" class="m-pkg on"><b>${fmtAmount(s.amount)} ر.ع</b>مبلغ مخصص</button>`;
+  $('m-pkgs').innerHTML = html;
+  resetConfirmBtn();
+}
+
+function toggleModalPkgs() {
+  const el = $('m-pkgs');
+  el.hidden = !el.hidden;
+  $('m-change-btn').setAttribute('aria-expanded', String(!el.hidden));
+}
+
+function changeModalPkg(idx) {
+  selectPackage(selections[modalSection].proj, idx);   // يحدّث الصفحة والشريط أيضاً
+  renderModalSummary();
+}
+
+function resetConfirmBtn() {
+  const btn = $('confirm-btn');
+  btn.disabled = false;
+  const s = modalSection && selections[modalSection];
+  btn.innerHTML = '<svg><use href="#i-lock"/></svg>الانتقال إلى الدفع الآمن' + (s ? ' <span class="amt">• ' + fmtAmount(s.amount) + ' ر.ع</span>' : '');
+}
+
+function closeModal() {
+  $('payModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('payModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// ─── فاعل خير ───
+function setAnon(on) {
+  isAnon = on;
+  const inp = $('donor-name'), b = $('anon-btn');
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', String(on));
+  inp.disabled = on;
+  inp.value = on ? 'فاعل خير' : '';
+}
+function toggleAnon() {
+  setAnon(!isAnon);
+  if (!isAnon) $('donor-name').focus();
+  clearFormError();
+  updateConsentVisibility();
+}
+
+function phoneDigits() { return $('donor-phone').value.replace(/\D/g, ''); }
+
+// مربع الموافقة يُخفى فقط إذا اختار «فاعل خير» ولم يُدخل رقم هاتف
+function consentRequired() { return !(isAnon && phoneDigits() === ''); }
+function updateConsentVisibility() {
+  $('consent-box').hidden = !consentRequired();
+  clearFormError();
+}
+
+function selectYN(a) {
+  univAns = a;
+  ['yes','no'].forEach(k => {
+    $('yn-'+k).classList.toggle('on', k === a);
+    $('yn-'+k).setAttribute('aria-checked', String(k === a));
+  });
+  clearFormError();
+}
+
+function showFormError(msg, focusEl) { $('form-error').textContent = msg; if (focusEl) focusEl.focus(); }
+function clearFormError() { $('form-error').textContent = ''; }
+
+function showToast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function sharePage() {
+  const data = { title: document.title, text: 'ساهم معنا في مشاريع اللؤلؤ الرطب الخيرية', url: location.href.split('#')[0] };
+  if (navigator.share) { navigator.share(data).catch(() => {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(() => showToast('تم نسخ رابط الصفحة'));
+}
+
 // ════════════════════════════════════════════════════════════════
-// FRIDGE SECTION — مساهمة جزئية + تقدم مرئي
+// Policy modal — يفتح داخل الصفحة حتى لا تضيع بيانات المتبرع
 // ════════════════════════════════════════════════════════════════
-function formatFridgeProgress(amount) {
-  const fridgePrice = 230;
-  const fraction = (amount / fridgePrice * 100).toFixed(1);
-  return 'يساهم بـ <strong>' + fraction + '%</strong> من قيمة ثلاجة';
-}
-
-function updateFridgeCustom() {
-  const inp = document.getElementById('fridge-custom-amount');
-  const out = document.getElementById('fridge-custom-result');
-  const v = parseFloat(inp.value);
-  if (!v || v < 1) { out.innerHTML = ''; return; }
-  out.innerHTML = '🧊 ' + formatFridgeProgress(v);
-}
-
-function selectFridgeCustom() {
-  const inp = document.getElementById('fridge-custom-amount');
-  const v = parseFloat(inp.value);
-  if (!v || v < 1)   { alert('يرجى إدخال مبلغ صحيح (1 ريال أو أكثر)'); inp.focus(); return; }
-  if (v > 10000)     { alert('المبلغ كبير جداً، يرجى إدخال مبلغ أقل من 10000 ريال'); inp.focus(); return; }
-
-  const card  = document.getElementById('fridge-custom-card');
-  const badge = 'مساهمة جزئية';
-  const qty   = 'مساهمة ' + ((v/230*100).toFixed(1)) + '% من ثلاجة';
-
-  document.getElementById('fridge-cards').querySelectorAll('.price-card').forEach(c=>c.classList.remove('selected'));
-  card.classList.add('selected');
-  selection = { section:'fridge', badge, amount:v, qty };
-  document.getElementById('fridge-info').innerHTML = '✅ اخترت <strong>'+badge+'</strong> — '+v+' ريال';
-  document.getElementById('fridge-info').style.color = '#2d5a20';
-  document.getElementById('fridge-pay-btn').classList.add('active');
-}
-
-// عند الضغط على بطاقة ثلاجة كاملة، نزيل التحديد عن المخصص
-const originalSelectCard = window.selectCard;
-window.selectCard = function(card, section, badge, amount, qty) {
-  if (section === 'fridge') {
-    const customCard = document.getElementById('fridge-custom-card');
-    if (customCard) customCard.classList.remove('selected');
+const _policyCache = {};
+async function openPolicy(e, url) {
+  if (e) e.preventDefault();
+  const body = $('policy-body');
+  $('policyModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (_policyCache[url]) { body.innerHTML = _policyCache[url]; body.parentElement.scrollTop = 0; return false; }
+  body.innerHTML = '<div class="policy-loading">جاري التحميل...</div>';
+  try {
+    const r = await fetch(url, { cache:'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const art = doc.querySelector('.policy-content');
+    if (!art) throw new Error('no content');
+    _policyCache[url] = art.innerHTML;
+    body.innerHTML = art.innerHTML;
+    body.parentElement.scrollTop = 0;
+  } catch (err) {
+    body.innerHTML = '<div class="policy-loading">تعذّر تحميل الصفحة. <a href="' + url + '" target="_blank" rel="noopener">افتحها في نافذة جديدة</a></div>';
   }
-  originalSelectCard(card, section, badge, amount, qty);
-};
+  return false;
+}
+function closePolicy() {
+  $('policyModal').classList.remove('open');
+  if (!$('payModal').classList.contains('open')) document.body.style.overflow = '';
+}
+$('policyModal').addEventListener('click', e => { if (e.target === e.currentTarget) closePolicy(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('policyModal').classList.contains('open')) closePolicy();
+  else if ($('payModal').classList.contains('open')) closeModal();
+});
 
-// ─── تحديث بار التقدم فقط (المجسم يبقى ظاهراً كاملاً دائماً) ───
+// ════════════════════════════════════════════════════════════════
+// FRIDGE — تقدم مرئي (من Google Sheets)
+// ════════════════════════════════════════════════════════════════
 function updateFridgeVisual(raised, target) {
   const pct = Math.min(100, (raised / target * 100));
-  // بار التقدم يعتمد على جدول البيانات
-  document.getElementById('raised-amount').textContent = raised.toFixed(0);
-  document.getElementById('target-amount').textContent = target;
-  document.getElementById('progress-fill').style.width = pct + '%';
-  document.getElementById('progress-percent').textContent = pct.toFixed(1) + '%';
+  $('raised-amount').textContent = raised.toFixed(0);
+  $('target-amount').textContent = target;
+  $('progress-fill').style.width = pct + '%';
+  $('progress-percent').textContent = pct.toFixed(1) + '%';
 }
 
-// ─── جلب البيانات من Google Sheets ───
-async function fetchFridgeProgress() {
+const num = v => (v === undefined || v === null || v === '' || isNaN(parseFloat(v))) ? null : parseFloat(v);
+
+async function fetchProgress() {
   try {
     const resp = await fetch(GOOGLE_SCRIPT_URL + '?action=progress');
     const data = await resp.json();
-    const raised = parseFloat(data.fridgeRaised) || 0;
-    const target = parseFloat(data.fridgeTarget) || 230;
-    updateFridgeVisual(raised, target);
+    updateFridgeVisual(num(data.fridgeRaised) || 0, num(data.fridgeTarget) || 230);
+    updateTrustProgress('water', num(data.waterRaised), num(data.waterTarget));
+    updateTrustProgress('quran', num(data.quranRaised), num(data.quranTarget));
+    updateTrustProgress('mecca_water', num(data.meccaWaterRaised), num(data.meccaWaterTarget));
+    updateTrustProgress('mecca_quran', num(data.meccaQuranRaised), num(data.meccaQuranTarget));
   } catch(e) {
-    console.warn('Could not fetch fridge progress:', e);
-    // قيم افتراضية إذا فشل الاتصال
+    console.warn('Could not fetch progress:', e);
     updateFridgeVisual(0, 230);
+    updateTrustProgress('water', null);
+    updateTrustProgress('quran', null);
+    updateTrustProgress('mecca_water', null);
+    updateTrustProgress('mecca_quran', null);
   }
 }
+// اسم قديم يستخدمه مُحمِّل المجسم
+const fetchFridgeProgress = fetchProgress;
 
-// نفّذ عند تحميل الصفحة + كل 30 ثانية
+// ════════════════════════════════════════════════════════════════
+// Init
+// ════════════════════════════════════════════════════════════════
+Object.keys(PROJECTS).forEach(renderCards);
+SECTIONS.forEach(sec => {
+  $(sec + '-custom-hint').textContent = SECTION_HINTS[sec] || PROJECTS[sec].unitHint;
+  selections[sec] = defaultSelection(sec);
+  paintSelection(sec);
+});
+['water','quran','mecca_water','mecca_quran'].forEach(k => updateTrustProgress(k, null));
+updatePaybar();
+
 window.addEventListener('DOMContentLoaded', () => {
-  fetchFridgeProgress();
-  setInterval(fetchFridgeProgress, 30000);
+  detectActiveSection();
+  fetchProgress();
+  setInterval(fetchProgress, 30000);
 });
 
-function closeModal() {
-  document.getElementById('payModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.getElementById('payModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
-
 // ════════════════════════════════════════════════════════════════
-// HMAC-SHA256 - Hex Key → Binary, then HMAC-SHA256, output Hex Upper
+// طلب التوقيع من الخادم (Apps Script) — المفتاح السري لا يصل للمتصفح
 // ════════════════════════════════════════════════════════════════
-async function hmacSha256(hexKey, message) {
-  const keyBytes = new Uint8Array(hexKey.match(/.{1,2}/g).map(b => parseInt(b, 16)));
-  const cryptoKey = await crypto.subtle.importKey('raw', keyBytes, { name:'HMAC', hash:'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', cryptoKey, new TextEncoder().encode(message));
-  return Array.from(new Uint8Array(sig)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+async function requestSignature(amountStr) {
+  const url = GOOGLE_SCRIPT_URL + '?action=sign&amount=' + encodeURIComponent(amountStr) + '&_=' + Date.now();
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error('HTTP ' + resp.status);
+  const d = await resp.json();
+  if (!d || !d.ok || !d.secureHash) throw new Error((d && d.error) || 'sign failed');
+  return d; // { ok, merchantReference, requestDateTime, amount, secureHash }
 }
 
 // ════════════════════════════════════════════════════════════════
 // Confirm Payment → SmartBox
 // ════════════════════════════════════════════════════════════════
 async function confirmPayment() {
-  const name  = document.getElementById('donor-name').value.trim();
-  const phone = document.getElementById('donor-phone').value.trim();
-  if (!name)    return alert('يرجى إدخال اسمك الكريم');
-  if (!phone)   return alert('يرجى إدخال رقم الهاتف');
-  if (!univAns) return alert('يرجى الإجابة على سؤال جامعة التقنية');
+  const selection = selections[modalSection];
+  if (!selection) return;
+  const nameInput = $('donor-name');
+  const name  = isAnon ? 'فاعل خير' : nameInput.value.trim();
+  let phone   = phoneDigits();
 
-  const btn = document.getElementById('confirm-btn');
+  if (!name) return showFormError('يرجى إدخال الاسم أو اختيار «فاعل خير»', nameInput);
+  if (phone) {
+    if (phone.startsWith('968') && phone.length === 11) phone = phone.slice(3);
+    if (phone.startsWith('00968') && phone.length === 13) phone = phone.slice(5);
+    if (!/^[279]\d{7}$/.test(phone)) return showFormError('رقم الهاتف غير صحيح — أدخل 8 أرقام (مثال: 95777545) أو اتركه فارغاً', $('donor-phone'));
+    phone = '968' + phone;
+  }
+  if (!univAns) return showFormError('يرجى الإجابة على سؤال جامعة التقنية والعلوم التطبيقية');
+  const needConsent = consentRequired();
+  if (needConsent && !$('consent-check').checked) return showFormError('يرجى الموافقة على سياسة الخصوصية لحفظ بياناتك', $('consent-check'));
+
+  const btn = $('confirm-btn');
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> جاري التحضير...';
 
-  // Generate transaction data
-  const orderId = 'ORD' + Date.now();
   const now = new Date();
-  const pad = n => String(n).padStart(2, '0');
-
-  // RequestDateTime - format from SmartBox docs: "2025-12-23 11:30:00"
-  const trxDateTime = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
   // Amount as 3-decimal string for OMR
   const amountStr = parseFloat(selection.amount).toFixed(3);
 
-  // ───── Build hash exactly as official docs ─────
-  // 1) Collect 7 fields
-  // 2) Sort alphabetically
-  // 3) Concatenate as key=value&key=value
-  // 4) HMAC-SHA256 (hex-decoded key)
-  const fields = {
-    Amount           : amountStr,
-    CurrencyId       : String(AMWAL.CurrencyId),
-    MerchantId       : String(AMWAL.MID),
-    MerchantReference: orderId,
-    RequestDateTime  : trxDateTime,
-    SessionToken     : '',
-    TerminalId       : String(AMWAL.TID)
-  };
-  const dataString = Object.keys(fields).sort().map(k => k + '=' + fields[k]).join('&');
-  const secureHash = await hmacSha256(AMWAL.SecretKey, dataString);
-
-  console.log('═══════ AmwalPG Hash ═══════');
-  console.log('Data string:', dataString);
-  console.log('Hash:       ', secureHash);
-  console.log('═══════════════════════════');
+  // ───── رقم الطلب والوقت والتوقيع تأتي من الخادم ─────
+  let signed;
+  try {
+    signed = await requestSignature(amountStr);
+  } catch (err) {
+    console.error('Signature request failed:', err);
+    resetConfirmBtn();
+    return showFormError('تعذّر تجهيز عملية الدفع، يرجى المحاولة مرة أخرى.');
+  }
+  const orderId     = signed.merchantReference;
+  const trxDateTime = signed.requestDateTime;
+  const secureHash  = signed.secureHash;
 
   // ───── Save donor info for after-payment logging ─────
-  const projectMap = {
-    water:  'سُقيا الماء',
-    quran:  'نور عُمان',
-    fridge: 'وقف الثلاجات'
-  };
   const donorInfo = {
     name, phone,
+    anonymous: isAnon ? 'نعم' : 'لا',
     isUniversityStudent: univAns === 'yes' ? 'نعم' : 'لا',
-    project: projectMap[selection.section] || selection.section,
+    consent: needConsent ? 'نعم' : 'غير مطلوب (فاعل خير بدون هاتف)',
+    project: PROJECTS[selection.proj].logName,
     package: selection.badge,
+    badge  : selection.badge,
     amount : selection.amount,
     qty    : selection.qty,
     orderId,
@@ -813,9 +1361,8 @@ async function confirmPayment() {
 
   // ───── Check SmartBox SDK ─────
   if (typeof SmartBox === 'undefined') {
-    btn.disabled = false;
-    btn.textContent = 'المتابعة إلى الدفع 🔒';
-    return alert('لم يتحمل نظام الدفع. أعد تحميل الصفحة.');
+    resetConfirmBtn();
+    return showFormError('لم يتحمّل نظام الدفع. يرجى إعادة تحميل الصفحة.');
   }
 
   // ───── Configure SmartBox ─────
@@ -847,21 +1394,18 @@ async function confirmPayment() {
 
     errorCallback: function(data) {
       SmartBox.Checkout.closeSmartBox();
-      const b = document.getElementById('confirm-btn');
-      if (b) { b.disabled = false; b.textContent = 'المتابعة إلى الدفع 🔒'; }
+      resetConfirmBtn();
       console.error('═══ Payment Error ═══');
       console.error('Full error:', JSON.stringify(data, null, 2));
-      console.error('Data string sent for hash:', dataString);
-      console.error('Hash sent:', secureHash);
+      console.error('MerchantReference:', orderId, 'RequestDateTime:', trxDateTime);
       console.error('═══════════════════');
       const msg = data?.data?.message || data?.message || 'خطأ غير معروف';
-      alert('خطأ في الدفع: ' + msg + '\n\nانسخ ما يظهر في Console (F12) وأرسله لدعم أموال.');
+      alert('خطأ في الدفع: ' + msg + '\n\nيرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب 95777545.');
     },
 
     cancelCallback: function() {
       SmartBox.Checkout.closeSmartBox();
-      const b = document.getElementById('confirm-btn');
-      if (b) { b.disabled = false; b.textContent = 'المتابعة إلى الدفع 🔒'; }
+      resetConfirmBtn();
     }
   };
 
@@ -870,20 +1414,13 @@ async function confirmPayment() {
 }
 
 function showSuccess(info) {
-  // إذا كان تبرع بثلاجة كاملة (230 / 260 / 300) → عرض احتفال + خيار الإهداء
-  const isFullFridge = info.project === 'وقف الثلاجات' && info.amount >= 230 && info.badge.indexOf('مساهمة') === -1;
+  // تبرع بثلاجة كاملة → احتفال + خيار الإهداء
+  const isFullFridge = info.project === 'وقف الثلاجات' && info.amount >= 230 && String(info.badge || '').indexOf('مساهمة') === -1;
 
-  // أعد جلب تقدم الثلاجة بعد الدفع
-  if (info.project === 'وقف الثلاجات' && typeof fetchFridgeProgress === 'function') {
-    setTimeout(fetchFridgeProgress, 2000);
-  }
+  setTimeout(fetchProgress, 2000);
 
-  if (isFullFridge) {
-    showCelebration(info);
-    return;
-  }
+  if (isFullFridge) { showCelebration(info); return; }
 
-  // الرسالة العادية للسقيا والمصاحف والتبرع الجزئي
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;inset:0;background:rgba(13,35,70,.85);z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px';
   overlay.innerHTML = `
@@ -892,12 +1429,13 @@ function showSuccess(info) {
       <h2 style="font-size:22px;font-weight:900;color:#0d2346;margin-bottom:8px">جزاك الله خيرًا!</h2>
       <p style="color:#446;font-size:14px;line-height:1.8">
         تمّت العملية بنجاح ✅<br>
-        <strong>${info.project}</strong><br>
-        ${info.package} — ${info.amount} ريال<br><br>
+        <strong>${esc(info.project)}</strong><br>
+        ${esc(info.package)} — ${fmtAmount(info.amount)} ر.ع<br><br>
         <span style="color:#c9a84c;font-weight:700">صدقة جارية وأجر لا ينقطع 🌙</span>
       </p>
-      <button onclick="this.closest('div').parentElement.remove()" style="margin-top:20px;background:linear-gradient(135deg,#c9a84c,#f0d080);color:#0d2346;border:none;padding:12px 32px;border-radius:50px;font-size:15px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer">إغلاق</button>
+      <button class="js-close" style="margin-top:20px;background:linear-gradient(135deg,#c9a84c,#f0d080);color:#0d2346;border:none;padding:12px 32px;border-radius:50px;font-size:15px;font-weight:800;font-family:'Tajawal',sans-serif;cursor:pointer">إغلاق</button>
     </div>`;
+  overlay.querySelector('.js-close').onclick = () => overlay.remove();
   document.body.appendChild(overlay);
 }
 
@@ -908,23 +1446,20 @@ let _celebDonorInfo = null;
 
 function showCelebration(info) {
   _celebDonorInfo = info;
-  document.getElementById('celeb-fridge-type').textContent = info.badge + ' (' + info.amount + ' ريال)';
-  // فرغ حقول الإهداء
-  for (let i = 1; i <= 4; i++) document.getElementById('gift-' + i).value = '';
-  // أنشئ confetti
+  $('celeb-fridge-type').textContent = info.badge + ' (' + fmtAmount(info.amount) + ' ر.ع)';
+  for (let i = 1; i <= 4; i++) $('gift-' + i).value = '';
   launchConfetti();
-  document.getElementById('celebrationOverlay').classList.add('open');
+  $('celebrationOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
 function closeCelebration() {
-  document.getElementById('celebrationOverlay').classList.remove('open');
+  $('celebrationOverlay').classList.remove('open');
   document.body.style.overflow = '';
 }
 
 function launchConfetti() {
-  const overlay = document.getElementById('celebrationOverlay');
-  // أزِل أي confetti قديمة
+  const overlay = $('celebrationOverlay');
   overlay.querySelectorAll('.confetti').forEach(c => c.remove());
   const colors = ['#c9a84c', '#f0d080', '#3b82f6', '#7dd3fc', '#0d2346', '#25d366'];
   for (let i = 0; i < 60; i++) {
@@ -934,7 +1469,6 @@ function launchConfetti() {
     c.style.left = Math.random() * 100 + '%';
     c.style.animationDelay = (Math.random() * 2) + 's';
     c.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
-    c.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
     if (Math.random() > 0.5) c.style.borderRadius = '50%';
     overlay.appendChild(c);
   }
@@ -944,40 +1478,29 @@ function sendGifts() {
   if (!_celebDonorInfo) return;
   const nums = [];
   for (let i = 1; i <= 4; i++) {
-    const v = document.getElementById('gift-' + i).value.trim().replace(/[\s\-\+]/g, '');
+    const v = $('gift-' + i).value.trim().replace(/[\s\-\+]/g, '');
     if (v && v.length >= 8) nums.push(v);
   }
-  if (nums.length === 0) {
-    alert('يرجى إدخال رقم واحد على الأقل');
-    return;
-  }
+  if (nums.length === 0) { alert('يرجى إدخال رقم واحد على الأقل'); return; }
 
   const donorName = _celebDonorInfo.name || 'أحد المحسنين';
   const pkg       = _celebDonorInfo.badge;
-  const amount    = _celebDonorInfo.amount;
+  const amount    = fmtAmount(_celebDonorInfo.amount);
 
   const message =
     `السلام عليكم ورحمة الله وبركاته 🌙\n\n` +
-    `أحببتُ أن أُشاركك ثواب تبرعي بـ *${pkg}* (${amount} ريال) عبر *مشروع وقف الثلاجات* — مشروع اللؤلؤ الرطب للأعمال.\n\n` +
+    `أحببتُ أن أُشاركك ثواب تبرعي بـ *${pkg}* (${amount} ر.ع) عبر *مشروع وقف الثلاجات* — مشروع اللؤلؤ الرطب للأعمال.\n\n` +
     `الثلاجة ستوضع في أحد مساجد سلطنة عُمان لسُقيا الأهل والقاصدين، صدقة جارية يجري أجرها — تقبّل الله منا ومنك صالح الأعمال 🤲\n\n` +
     `— ${donorName}`;
 
-  // افتح واتساب لكل رقم في تبويب جديد
-  nums.forEach((num, idx) => {
-    setTimeout(() => {
-      const url = 'https://wa.me/' + num + '?text=' + encodeURIComponent(message);
-      window.open(url, '_blank');
-    }, idx * 400);
+  nums.forEach((n, idx) => {
+    setTimeout(() => window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(message), '_blank'), idx * 400);
   });
-
-  // أغلق بعد فترة قصيرة
   setTimeout(closeCelebration, nums.length * 400 + 600);
 }
 
-// SDK load check
 window.addEventListener('load', () => {
-  if (typeof SmartBox === 'undefined') console.error('❌ SmartBox SDK لم يتحمّل');
-  else console.log('✅ SmartBox SDK تم تحميله');
+  if (typeof SmartBox === 'undefined') console.error('SmartBox SDK لم يتحمّل');
 });
 </script>
 
