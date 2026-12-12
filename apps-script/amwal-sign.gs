@@ -12,6 +12,8 @@
  * 4) انشر نسخة جديدة من نفس الـ Deployment (Manage deployments ← Edit ← New version)
  *    حتى يبقى رابط /exec نفسه.
  *
+ * مطلوب أيضاً الملف amwal-confirm.gs في نفس المشروع (يسجّل الطلب ويؤكد الدفع).
+ *
  * الرد: { ok, merchantReference, requestDateTime, amount, secureHash }
  */
 
@@ -35,7 +37,8 @@ function handleAmwalSign_(e) {
 
     var now = new Date();
     var requestDateTime = Utilities.formatDate(now, 'Asia/Muscat', 'yyyy-MM-dd HH:mm:ss');
-    var merchantReference = 'ORD' + now.getTime() + Math.floor(Math.random() * 1000);
+    // رقم طلب يصعب تخمينه أو تكراره (أرقام فقط بعد ORD)
+    var merchantReference = 'ORD' + now.getTime() + String(Math.floor(Math.random() * 1e6) + 1e6).slice(1);
 
     // الحقول السبعة مرتبة أبجدياً كما في وثائق أموال
     var fields = {
@@ -52,6 +55,9 @@ function handleAmwalSign_(e) {
     }).join('&');
 
     var secureHash = amwalHmacHex_(dataString, secret);
+
+    // يُسجَّل الطلب والمبلغ الموقَّع حتى يتحقق منه الخادم بعد الدفع (amwal-confirm.gs)
+    amwalRecordSignedOrder_(merchantReference, amountStr);
 
     return amwalJson_({
       ok: true,

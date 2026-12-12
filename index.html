@@ -1301,6 +1301,33 @@ async function requestSignature(amountStr) {
 }
 
 // ════════════════════════════════════════════════════════════════
+// تأكيد التبرع بعد الدفع — الخادم يسأل أموال عن العملية قبل تسجيلها
+// (المبلغ والحالة لا تُرسل من هنا؛ يأخذها الخادم من الطلب الموقَّع ومن أموال)
+// ════════════════════════════════════════════════════════════════
+async function confirmDonation(orderId, info) {
+  const donor = {
+    name: info.name, phone: info.phone, anonymous: info.anonymous,
+    isUniversityStudent: info.isUniversityStudent, consent: info.consent,
+    project: info.project, package: info.package, qty: info.qty
+  };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      // text/plain يتجنب طلب CORS المسبق، ويسمح بقراءة الرد من Apps Script
+      const resp = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'confirm', orderId, donor })
+      });
+      const d = await resp.json();
+      if (d && d.ok) return d.status;           // confirmed | awaiting (يكمله الخادم لاحقاً)
+      if (d && d.status === 'failed') return 'failed';
+    } catch (e) { console.warn('Confirm request failed:', e); }
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  return 'unknown';
+}
+
+// ════════════════════════════════════════════════════════════════
 // Confirm Payment → SmartBox
 // ════════════════════════════════════════════════════════════════
 async function confirmPayment() {
@@ -1325,7 +1352,6 @@ async function confirmPayment() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner"></span> جاري التحضير...';
 
-  const now = new Date();
   // Amount as 3-decimal string for OMR
   const amountStr = parseFloat(selection.amount).toFixed(3);
 
@@ -1353,10 +1379,7 @@ async function confirmPayment() {
     badge  : selection.badge,
     amount : selection.amount,
     qty    : selection.qty,
-    orderId,
-    date   : now.toLocaleDateString('ar-SA'),
-    time   : now.toLocaleTimeString('ar-SA'),
-    status : 'pending'
+    orderId
   };
 
   // ───── Check SmartBox SDK ─────
@@ -1380,15 +1403,8 @@ async function confirmPayment() {
 
     completeCallback: async function(data) {
       SmartBox.Checkout.closeSmartBox();
-      donorInfo.status = 'completed';
-      donorInfo.txRef  = data?.TrxRef || data?.transactionId || orderId;
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST', mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(donorInfo)
-        });
-      } catch(e) { console.warn('Sheets log failed:', e); }
+      // الخادم هو من يتحقق من العملية عند أموال ويسجّلها — المتصفح يرسل رقم الطلب فقط
+      confirmDonation(orderId, donorInfo);
       showSuccess(donorInfo);
     },
 
