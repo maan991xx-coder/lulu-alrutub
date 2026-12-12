@@ -1302,9 +1302,24 @@ async function requestSignature(amountStr) {
 
 // ════════════════════════════════════════════════════════════════
 // تأكيد التبرع بعد الدفع — الخادم يسأل أموال عن العملية قبل تسجيلها
-// (المبلغ والحالة لا تُرسل من هنا؛ يأخذها الخادم من الطلب الموقَّع ومن أموال)
+// (المبلغ والحالة لا تُصدَّق من هنا؛ الخادم يأخذ المبلغ من الطلب الموقَّع ويتحقق من توقيع أموال)
 // ════════════════════════════════════════════════════════════════
-async function confirmDonation(orderId, info) {
+// يأخذ من ردّ أموال الحقول الموقَّعة فقط (بلا أي بيانات بطاقة) ليتحقق منها الخادم بالمفتاح السري
+const AMWAL_SIGNED_FIELDS = ['amount','currencyId','customerId','customerTokenId','merchantId',
+  'merchantReference','responseCode','terminalId','transactionId','transactionTime','secureHashValue'];
+function pickSignedGateway(data) {
+  let o = data;
+  for (let i = 0; i < 3 && o && typeof o === 'object'; i++, o = o.data) {
+    if (o.secureHashValue) {
+      const out = {};
+      AMWAL_SIGNED_FIELDS.forEach(k => { if (k in o) out[k] = o[k]; });
+      return out;
+    }
+  }
+  return null;
+}
+
+async function confirmDonation(orderId, info, gatewayData) {
   const donor = {
     name: info.name, phone: info.phone, anonymous: info.anonymous,
     isUniversityStudent: info.isUniversityStudent, consent: info.consent,
@@ -1316,7 +1331,7 @@ async function confirmDonation(orderId, info) {
       const resp = await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'confirm', orderId, donor })
+        body: JSON.stringify({ action: 'confirm', orderId, donor, gateway: pickSignedGateway(gatewayData) })
       });
       const d = await resp.json();
       if (d && d.ok) return d.status;           // confirmed | awaiting (يكمله الخادم لاحقاً)
@@ -1404,7 +1419,7 @@ async function confirmPayment() {
     completeCallback: async function(data) {
       SmartBox.Checkout.closeSmartBox();
       // الخادم هو من يتحقق من العملية عند أموال ويسجّلها — المتصفح يرسل رقم الطلب فقط
-      confirmDonation(orderId, donorInfo);
+      confirmDonation(orderId, donorInfo, data);
       showSuccess(donorInfo);
     },
 
